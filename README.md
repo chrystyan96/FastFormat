@@ -1,6 +1,6 @@
 # FastFormat
 
-FastFormat recria uma instalação pessoal do Arch Linux: instala os programas atuais, aplica atalhos, teclado, temas e preferências do ambiente Umbriel + Noctalia, e sincroniza o perfil com um repositório privado no GitHub.
+FastFormat recria uma instalação pessoal do Arch Linux: instala os programas atuais, aplica atalhos, teclado, temas e preferências do ambiente Umbriel + Noctalia, e sincroniza o perfil com um repositório público no GitHub.
 
 O perfil atual usa Umbriel como compositor, Noctalia Shell e Noctalia Greeter. Configurações antigas do Hyprland, Waybar, Rofi e wlogout ficam fora do perfil padrão.
 
@@ -9,7 +9,7 @@ As listas guardam nomes de pacotes, sem versões fixas. Pacman, yay, Snap e os i
 ## Início rápido
 
 1. Instale o Arch com usuário normal e sudo.
-2. Clone o repositório privado e entre na pasta FastFormat.
+2. Clone o repositório público e entre na pasta FastFormat.
 3. Execute **./install.sh --profile base** para instalar apps portáveis e aplicar configurações gerais.
 4. Execute **./install.sh --profile current** para reproduzir também hardware, serviços e apps externos desta máquina.
 
@@ -36,7 +36,7 @@ Execute **./scripts/sync.sh** no Arch que deve servir como origem. O comando atu
 
 Use **./scripts/sync.sh --dry-run** para gerar a prévia num diretório temporário. Ele mostra arquivos que entrariam, mudariam ou sairiam, sem mexer no repositório local nem publicar no GitHub.
 
-A sincronização só publica quando você executa o comando; ela não roda em segundo plano. O remoto precisa ser privado e a CLI do GitHub (gh) precisa estar autenticada.
+A sincronização só publica quando você executa o comando; ela não roda em segundo plano. O remoto precisa ser público para servir o perfil do Archinstall, e a CLI do GitHub (gh) precisa estar autenticada.
 
 Para incluir manualmente um diretório que foi protegido, use **./scripts/adopt-config.sh .config/NOME-DO-APP** somente depois de remover credenciais e dados pessoais. Apps desconhecidos podem precisar de uma receita de instalação em **packages/external-apps.md**. Veja **docs/SECURITY.md** para os filtros.
 
@@ -67,4 +67,13 @@ Apps fora do pacman/yay também entram no inventário: Snap, Flatpak, npm global
 
 ## Archinstall
 
-A integração direta é viável para preparar o sistema base e chamar um bootstrap no pós-instalação. A avaliação está em **docs/ARCHINSTALL.md**. Essa integração ainda não foi implementada.
+A partir da ISO do Arch, baixe o launcher e execute-o como root:
+
+~~~sh
+python3 -c 'from urllib.request import urlretrieve; urlretrieve("https://raw.githubusercontent.com/chrystyan96/FastFormat/main/scripts/archinstall-live.sh", "/tmp/fastformat-archinstall-live.sh")'
+bash /tmp/fastformat-archinstall-live.sh
+~~~
+
+O launcher baixa a configuração e o perfil Python para /run/fastformat e abre o Archinstall. Em **Profile**, escolha **FastFormat**. O perfil instala os pacotes pacman do inventário atual; ele não preenche disco, credenciais ou usuário. Crie um usuário com sudo para que o restante possa continuar automaticamente.
+
+No primeiro login interativo pelo TTY, o bootstrap clona a branch main e executa ./install.sh --profile current. Ele aplica as configurações e instala AUR e apps externos como usuário normal. É necessário ter rede; se a execução falhar ou for interrompida, tente novamente no próximo login. Após a conclusão, reinicie para carregar Umbriel e Noctalia. O fluxo detalhado está em **docs/ARCHINSTALL.md**.

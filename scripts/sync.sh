@@ -11,12 +11,12 @@ cd "$ROOT"
 command -v git >/dev/null || { echo "git não encontrado." >&2; exit 1; }
 command -v gh >/dev/null || { echo "Instale e autentique gh antes de sincronizar." >&2; exit 1; }
 gh auth status >/dev/null
-private="$(gh repo view --json isPrivate --jq .isPrivate)"
-if [[ "$private" != "true" ]]; then
-  echo "O remoto não está privado; publicação cancelada." >&2
+visibility="$(gh repo view --json visibility --jq .visibility)"
+if [[ "$visibility" != "PUBLIC" ]]; then
+  echo "O remoto FastFormat precisa estar público para servir o perfil do Archinstall; publicação cancelada." >&2
   exit 1
 fi
-git remote get-url origin >/dev/null 2>&1 || { echo "Configure origin para o repositório privado FastFormat." >&2; exit 1; }
+git remote get-url origin >/dev/null 2>&1 || { echo "Configure origin para o repositório FastFormat." >&2; exit 1; }
 
 refresh_snapshot() {
   local project_root="$1"
@@ -65,4 +65,4 @@ if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
   git pull --rebase origin "$branch"
 fi
 git push -u origin "$branch"
-echo "FastFormat sincronizado com o repositório privado."
+echo "FastFormat sincronizado com o repositório público."

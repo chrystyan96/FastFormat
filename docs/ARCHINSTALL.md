@@ -1,42 +1,39 @@
-# Viabilidade de integração com Archinstall
+# Archinstall
 
-## Resumo
+FastFormat aparece como perfil selecionável no menu **Profile** do Archinstall. A integração usa uma configuração JSON local que aponta para um perfil Python local. O launcher baixa esses arquivos para /run/fastformat antes de iniciar o Archinstall.
 
-É viável usar Archinstall para instalar a base e chamar FastFormat depois. A integração ainda não foi implementada.
+## Iniciar pela ISO
 
-Archinstall aceita configuração JSON local ou por URL. A configuração pode declarar pacotes, serviços e comandos customizados de pós-instalação. A documentação atual diz que os comandos customizados são executados com arch-chroot dentro do sistema instalado, após a base estar configurada. Fontes oficiais: [configuração guiada](https://github.com/archlinux/archinstall/blob/master/docs/installing/guided.rst), [comandos customizados](https://raw.githubusercontent.com/archlinux/archinstall/master/docs/cli_parameters/config/custom_commands.rst), [schema](https://github.com/archlinux/archinstall/blob/master/schema.json).
+Conecte a ISO à internet e execute como root:
 
-## O que cabe no Archinstall
+~~~sh
+python3 -c 'from urllib.request import urlretrieve; urlretrieve("https://raw.githubusercontent.com/chrystyan96/FastFormat/main/scripts/archinstall-live.sh", "/tmp/fastformat-archinstall-live.sh")'
+bash /tmp/fastformat-archinstall-live.sh
+~~~
 
-- Particionamento, sistema de arquivos, bootloader, kernel, locale, fuso e usuário.
-- Pacotes dos repositórios que estiverem configurados.
-- Serviços systemd.
-- Um comando pós-instalação para preparar um bootstrap do FastFormat.
+O launcher baixa apenas os arquivos necessários para montar o perfil local e abre o menu interativo. A cópia local evita depender do registro de perfis Python carregados diretamente por URL no Archinstall. No menu, selecione **Profile → FastFormat**. Revise as opções de disco e crie um usuário com sudo; esses campos não são predefinidos pelo FastFormat.
 
-## O que exige etapa própria
+Para testar o carregamento sem instalar, acrescente --dry-run ao launcher. A ISO deve ter rede disponível para baixar os arquivos do repositório público.
 
-- Pacotes AUR: makepkg não deve rodar como root. Um usuário precisa existir e a etapa AUR deve rodar com esse usuário.
-- Configurações de usuário: os arquivos precisam ir para o HOME correto.
-- Drivers: o perfil Intel + NVIDIA só serve para hardware compatível.
-- Unity Editor: o Hub exige login/licença.
-- GitHub privado: o ISO e o sistema recém-instalado não têm credenciais para clonar o repositório.
+## O que o perfil faz
 
-## Fluxo recomendado
+- Instala os pacotes atuais de **packages/pacman.txt** e **packages/pacman-extra.txt** pelos repositórios pacman configurados no Archinstall.
+- Prepara um hook de primeiro login somente quando há um usuário com sudo.
+- Não configura particionamento, credenciais, serviços do usuário, pacotes AUR ou instaladores externos durante a etapa do Archinstall.
 
-1. Salvar no pendrive um JSON do Archinstall com disco, rede, usuário e pacotes oficiais.
-2. Fazer o Archinstall instalar o sistema e criar o usuário. Manter credenciais em arquivo local separado, nunca no repositório.
-3. No primeiro boot, autenticar no GitHub por SSH ou gh auth login.
-4. Clonar FastFormat e executar **./install.sh --full**.
+No primeiro login interativo pelo TTY, o hook abre a etapa final no próprio terminal. Ele pede a senha do usuário via sudo e executa **./install.sh --profile current** como usuário normal. Essa etapa aplica as configurações e completa AUR, apps externos, serviços, hardware e preferências da máquina atual. Ao concluir, reinicie para carregar a sessão Umbriel + Noctalia.
 
-Uma variante pode incluir no pendrive um pequeno bootstrap independente do GitHub e chamá-lo como comando customizado. Isso permite instalar pacotes oficiais após a base, mas a obtenção do repositório privado e a autenticação continuam sendo uma etapa própria.
+Se não houver internet ou a instalação for interrompida, o hook não grava o marcador de conclusão e tenta novamente no próximo login. Também é possível executar manualmente:
 
-Outra variante é carregar uma chave SSH de leitura na sessão live e passá-la com segurança ao sistema instalado. Isso é possível, mas acrescenta gestão de chaves. Não se deve embutir token, senha ou chave no JSON do Archinstall nem na URL privada.
+~~~sh
+/usr/local/lib/fastformat/archinstall-firstboot.sh
+~~~
 
-## Limites e riscos
+O perfil Python local é carregado pelo Archinstall durante a instalação e executa com os privilégios do ambiente live. O launcher baixa os arquivos da branch pública **main**; revise as alterações antes de sincronizá-las.
 
-- O layout de disco e os nomes dos dispositivos mudam; particionamento destrutivo deve ser revisto no instalador.
-- O schema do Archinstall muda. A documentação recomenda simular com archinstall --dry-run e revisar o resumo.
-- AUR e Snap baixam conteúdo externo que pode mudar independentemente do FastFormat.
-- Umbriel, Noctalia e o greeter ainda precisam de uma sessão funcional após o primeiro boot.
+## Limites
 
-A recomendação é deixar Archinstall responsável pelo sistema base e executar FastFormat logo depois. Isso oferece quase a mesma automação sem colocar credenciais privadas no instalador.
+- É necessária uma conexão de rede na ISO para buscar o perfil e, no primeiro login, para clonar o projeto e instalar os programas.
+- O perfil instala o inventário pacman atual. A etapa seguinte usa **current**, incluindo hardware e configuração de monitores desta máquina; para outra máquina, execute depois **./install.sh --profile base** em vez do bootstrap automático, ou revise o perfil atual antes de usar.
+- A lista pacman pode conter kernels e drivers adicionais presentes no inventário. Revise o resumo do Archinstall antes de confirmar a instalação.
+- O esquema e o carregamento de perfis do Archinstall podem mudar entre ISOs; valide o launcher com a versão da ISO em uso.

@@ -1,0 +1,9 @@
+{
+  "profile_config": {
+    "profile": {
+      "path": "/run/fastformat/archinstall/profile.py"
+    },
+    "gfx_driver": null,
+    "greeter": null
+  }
+}

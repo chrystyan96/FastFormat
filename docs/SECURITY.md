@@ -1,13 +1,13 @@
-# Privacidade da sincronização
+# Privacidade e publicação
 
-FastFormat sincroniza os caminhos de **config/allowlist.txt** e adiciona automaticamente diretórios novos de apps em **~/.config** depois de filtrar nomes protegidos. Preferências selecionadas do GitHub CLI, Unity Hub, Mailcraft e Codex entram; arquivos de autenticação e contas, licenças Unity, perfis de navegador, mensagens de e-mail, histórico, bancos de dados, caches, tokens, cookies, chaves SSH/GPG e arquivos .env ficam fora do snapshot.
+O repositório FastFormat é público. O inventário revela programas instalados; os arquivos versionados também mostram preferências do desktop, atalhos, layout de monitores e configurações de aplicativos. A sincronização publica essas alterações no GitHub.
 
-O comando de sincronização captura automaticamente diretórios novos que não estejam na lista protegida e mantém inventários dos apps detectados. Quando uma origem de configuração allowlisted desaparece do HOME, sua cópia no snapshot é removida; uma pasta de preferências deixada por um app desinstalado continua sincronizada até ser apagada localmente. O inventário de launchers/AppImages inclui nomes de apps, sem caminhos locais. O sync ignora nomes de arquivos associados a credenciais, verifica padrões de chaves privadas, tokens e valores típicos de API, e exige que o remoto GitHub esteja privado.
+FastFormat captura os caminhos listados em **config/allowlist.txt** e adiciona diretórios novos de aplicativos em **~/.config** após filtrar nomes protegidos. Arquivos de autenticação e contas, licenças Unity, perfis de navegador, mensagens de e-mail, histórico, bancos de dados, caches, tokens, cookies, chaves SSH/GPG e arquivos **.env** ficam fora do snapshot. O inventário de launchers/AppImages registra nomes de aplicativos, sem caminhos locais.
 
-A checagem automática bloqueia commit e push quando encontra padrões de credenciais. Diretórios sensíveis continuam fora da captura mesmo se aparecerem em uma instalação nova; revise os filtros antes de incluir qualquer um deles manualmente.
+O scanner bloqueia commit e push quando encontra padrões de chaves privadas, tokens e valores típicos de API. Esses filtros reduzem riscos comuns, mas não tornam configurações ou inventários anônimos nem garantem que todo dado sensível seja detectado. Revise o diff de **./scripts/sync.sh --dry-run** antes de publicar mudanças novas.
 
-Não adicione senhas, tokens GitHub, chaves privadas, configurações de Wi-Fi ou credenciais de serviços. Credenciais do Archinstall também devem ficar em arquivo local fora do Git.
+Não adicione senhas, tokens GitHub, chaves privadas, configurações de Wi-Fi ou credenciais de serviços. Credenciais do Archinstall devem permanecer em arquivo local fora do Git.
 
-O inventário revela programas instalados e preferências do desktop; mantenha este repositório privado.
+Quando a origem de uma configuração allowlisted desaparece do HOME, sua cópia do snapshot é removida. Se o aplicativo deixa a pasta de preferências para trás, ela continua sincronizada até ser apagada localmente. Diretórios protegidos só devem ser adotados manualmente depois de remover credenciais e dados pessoais.
 
-`./scripts/sync.sh --dry-run` faz a captura em uma cópia temporária do repositório e apresenta a lista de alterações sem gravar no checkout ou enviar ao GitHub.
+**./scripts/sync.sh --dry-run** captura em uma cópia temporária, mostra arquivos que entrariam, mudariam ou sairiam, e não altera o checkout nem o GitHub. O sync normal requer **gh** autenticado e um remoto público.
