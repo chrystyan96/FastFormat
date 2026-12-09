@@ -1,0 +1,21 @@
+[ContextMenu]
+ShowOpenTerminal=false
+
+[General]
+GlobalViewProps=false
+ShowFullPathInTitlebar=true
+Version=202
+ViewPropsTimestamp=2026,11,6,23,39,8.789
+
+[KFileDialog Settings]
+Places Icons Auto-resize=false
+Places Icons Static Size=22
+
+[MainWindow]
+MenuBar=Disabled
+
+[PreviewSettings]
+Plugins=glycin-image-rs,appimagethumbnail,audiothumbnail,glycin-heif,comicbookthumbnail,cursorthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,directorythumbnail,imagethumbnail,jpegthumbnail,glycin-jxl,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,opendocumentthumbnail,glycin-svg,svgthumbnail
+
+[UiSettings]
+ColorScheme=KvAdaptaDark

@@ -20,17 +20,23 @@ Atalhos principais:
 - Mod+1..0: áreas de trabalho 1 a 10
 - Teclas de mídia: volume, microfone e controle de mídia Noctalia
 
-A configuração completa está em **config/home/.config/umbriel/config.toml.template**.
+A configuração completa está em **config/home/.config/umbriel/config.toml.template**. As preferências de painel/runner do Noctalia também são capturadas.
 
 ## Teclado
 
-Umbriel usa us(intl) com custom:us_intl_quotes, taxa de repetição 25 e atraso 300 ms. A regra de XKB está em **config/home/.config/xkb**. Fcitx5 salva o perfil de entrada em **config/home/.config/fcitx5/profile**.
+Umbriel usa us(intl) com custom:us_intl_quotes, taxa de repetição 25 e atraso 300 ms. A regra de XKB está em **config/home/.config/xkb**. O perfil e as preferências do Fcitx5 ficam em **config/home/.config/fcitx5**.
 
 ## Temas
 
 GTK, Qt e Kvantum selecionam tema escuro, cores Catppuccin, ícones Tela e JetBrains Mono Nerd Font. Fontes e pacotes de tema aparecem nas listas de programas.
 
 Os fundos selecionados em **.config/assets/backgrounds** são copiados. Os layouts de monitor podem precisar de ajuste em outro equipamento.
+
+## Outros aplicativos
+
+O snapshot também inclui configurações do Ghostty, Zsh/Starship, LazyVim, Dolphin/KDE, Dunst, Oguri, XSettingsD e preferências seguras do GitHub CLI, Mailcraft, Unity Hub e Codex. Diretórios novos de apps em **~/.config** entram automaticamente na allowlist durante `sync`, exceto diretórios protegidos ou antigos do desktop anterior.
+
+O lockfile do LazyVim é mantido como configuração do editor. O pacote Neovim e os outros apps continuam sem versões fixas.
 
 ## Aplicar e desfazer
 

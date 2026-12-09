@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 import argparse
+import json
 import os
 import re
 import shutil
@@ -11,10 +12,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWLIST = ROOT / "config/allowlist.txt"
 SNAPSHOT = ROOT / "config/home"
-SKIP_DIRS = {".git", "cache", "caches", "code cache", "gpucache", "crashpad", "indexeddb", "local storage", "session storage", "service worker"}
-SKIP_NAMES = re.compile(r"(cookie|credential|secret|token|history|keyring|password|private[.]key|(^|[._-])auth([._-]|$)|^hosts[.]yml$)", re.IGNORECASE)
-SKIP_SUFFIXES = (".db", ".sqlite", ".sqlite3", ".db-wal", ".db-shm", ".pem", ".key", ".p12", ".pfx")
-PROTECTED_CONFIGS = {"codex", "gh", "mozilla", "firefox", "unityhub", "unity-hub", "mailcraft", "orbit-mail", "pulse", "dconf", "ibus", "snap"}
+SKIP_DIRS = {".git", "cache", "caches", "code cache", "gpucache", "crashpad", "crash reports", "indexeddb", "local storage", "session storage", "sessions", "service worker", "logs"}
+SKIP_NAMES = re.compile(r"(cookie|credential|secret|token|history|keyring|password|private[.]key|oauth|account|license|entitlement|(^|[._-])auth([._-]|$)|^hosts[.]yml$)", re.IGNORECASE)
+SKIP_SUFFIXES = (".db", ".sqlite", ".sqlite3", ".db-wal", ".db-shm", ".pem", ".key", ".p12", ".pfx", ".log")
+PROTECTED_CONFIGS = {
+    "agents", "aws", "codex", "gh", "mozilla", "firefox", "chromium", "google-chrome", "brave",
+    "unityhub", "unity-hub", "unity3d", "mailcraft", "orbit-mail", "thunderbird", "pulse", "dconf",
+    "ibus", "fcitx", "snap", "session", "go", "git", "hypr", "waybar", "rofi", "wlogout",
+    "keyrings", "password-store", "keepassxc", "seahorse", "insomnia", "postman", "syncthing",
+}
+LEGACY_CONFIGS = {"hypr", "waybar", "rofi", "wlogout"}
 
 def entries():
     if not ALLOWLIST.exists():
@@ -32,7 +39,7 @@ def skipped(path, relative):
     return bool(
         SKIP_NAMES.search(name)
         or name.endswith(SKIP_SUFFIXES)
-        or name == "lazy-lock.json"
+        or name == "bookmark-metadata"
         or name == "bookmarks"
         or ".pre-" in name
         or "backup" in name
@@ -54,7 +61,7 @@ def walk_allowed(source, rel):
                 continue
             yield path, relative
 
-def normalized_bytes(source, home):
+def normalized_bytes(source, home, relative):
     data = source.read_bytes()
     try:
         text = data.decode("utf-8")
@@ -64,6 +71,13 @@ def normalized_bytes(source, home):
     while lines and not lines[-1]:
         lines.pop()
     text = "\n".join(lines) + ("\n" if lines else "")
+    if relative.as_posix() == ".config/unityhub/user-settings.json":
+        try:
+            settings = json.loads(text)
+            settings.pop("developerData", None)
+            text = json.dumps(settings, indent=2, ensure_ascii=False) + "\n"
+        except (json.JSONDecodeError, TypeError):
+            pass
     normalized_home = str(home.resolve()).rstrip("/") + "/"
     if normalized_home in text:
         return text.replace(normalized_home, "@@HOME@@/").encode("utf-8"), True
@@ -89,7 +103,7 @@ def capture(home):
             continue
         expected = set()
         for src, subpath in files:
-            data, needs_template = normalized_bytes(src, home)
+            data, needs_template = normalized_bytes(src, home, rel / subpath)
             target = destination / subpath
             if needs_template:
                 target = target.with_name(target.name + ".template")
@@ -152,17 +166,26 @@ def scan(home):
     candidates = []
     if config_root.is_dir():
         for child in sorted(config_root.iterdir()):
-            if not child.is_dir() or child.is_symlink() or child.name.lower() in PROTECTED_CONFIGS:
+            if not child.is_dir() or child.is_symlink():
+                continue
+            name = child.name.casefold().lstrip(".")
+            if name in PROTECTED_CONFIGS or name in LEGACY_CONFIGS or name.startswith("hyprflow-backup"):
+                continue
+            if child.name.startswith("."):
                 continue
             if (".config", child.name) not in allowed_top:
                 candidates.append(child.name)
     if candidates:
-        print("Novas configurações em ~/.config (não copiadas):")
-        for name in candidates:
-            print(f"  .config/{name}")
+        with ALLOWLIST.open("a", encoding="utf-8") as stream:
+            for name in candidates:
+                item = f".config/{name}"
+                if item not in entries():
+                    stream.write(item + "\n")
+                    print(f"Configuração adicionada à captura: {item}")
+        print("Diretórios novos e seguros em ~/.config serão capturados.")
     else:
         print("Nenhum diretório novo fora da allowlist foi encontrado em ~/.config.")
-    print("Diretórios protegidos foram omitidos.")
+    print("Perfis, bancos, credenciais e configurações antigas de Hyprland/Waybar/Rofi/wlogout ficam fora da captura automática.")
     return 0
 
 def adopt(home, item):
@@ -170,7 +193,7 @@ def adopt(home, item):
         print("Informe um diretório relativo como .config/NOME-DO-APP.", file=sys.stderr)
         return 2
     rel = Path(item)
-    if len(rel.parts) < 2 or any(part.lower() in PROTECTED_CONFIGS for part in rel.parts[1:]):
+    if len(rel.parts) < 2 or any(part.lower().lstrip(".") in PROTECTED_CONFIGS or part.lower().lstrip(".") in LEGACY_CONFIGS for part in rel.parts[1:]):
         print("Este diretório está protegido contra sincronização automática.", file=sys.stderr)
         return 1
     source = home / rel

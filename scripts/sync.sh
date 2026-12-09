@@ -12,8 +12,8 @@ if [[ "$private" != "true" ]]; then
 fi
 git remote get-url origin >/dev/null 2>&1 || { echo "Configure origin para o repositório privado FastFormat." >&2; exit 1; }
 python3 "$ROOT/scripts/inventory.py"
-python3 "$ROOT/scripts/configs.py" capture
 python3 "$ROOT/scripts/configs.py" scan
+python3 "$ROOT/scripts/configs.py" capture
 python3 "$ROOT/scripts/secret_scan.py"
 git add --all
 git diff --cached --check

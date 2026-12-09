@@ -1,10 +1,10 @@
 # Privacidade da sincronização
 
-FastFormat sincroniza somente caminhos explícitos em **config/allowlist.txt**. Perfis de navegador, GitHub CLI, Unity Hub, clientes de e-mail, diretórios do Codex, histórico de shell, bancos de dados, caches, tokens, cookies, chaves SSH/GPG e arquivos .env ficam fora do snapshot padrão.
+FastFormat sincroniza os caminhos de **config/allowlist.txt** e adiciona automaticamente diretórios novos de apps em **~/.config** depois de filtrar nomes protegidos. Preferências selecionadas do GitHub CLI, Unity Hub, Mailcraft e Codex entram; arquivos de autenticação e contas, licenças Unity, perfis de navegador, mensagens de e-mail, histórico, bancos de dados, caches, tokens, cookies, chaves SSH/GPG e arquivos .env ficam fora do snapshot.
 
-O comando de sincronização também lista diretórios novos em ~/.config sem copiá-los e mantém um inventário de launchers/AppImages sem pacote pacman. Esse inventário inclui nomes de apps, sem caminhos locais. O sync ignora nomes de arquivos associados a credenciais, verifica padrões conhecidos de chaves privadas e tokens e exige que o remoto GitHub esteja privado.
+O comando de sincronização captura automaticamente diretórios novos que não estejam na lista protegida e mantém um inventário de launchers/AppImages sem pacote pacman. Esse inventário inclui nomes de apps, sem caminhos locais. O sync ignora nomes de arquivos associados a credenciais, verifica padrões de chaves privadas, tokens e valores típicos de API, e exige que o remoto GitHub esteja privado.
 
-A checagem automática é uma barreira adicional. Revise localmente os arquivos antes de adotar um novo diretório. Padrões de credenciais detectados bloqueiam o commit e o push.
+A checagem automática bloqueia commit e push quando encontra padrões de credenciais. Diretórios sensíveis continuam fora da captura mesmo se aparecerem em uma instalação nova; revise os filtros antes de incluir qualquer um deles manualmente.
 
 Não adicione senhas, tokens GitHub, chaves privadas, configurações de Wi-Fi ou credenciais de serviços. Credenciais do Archinstall também devem ficar em arquivo local fora do Git.
 

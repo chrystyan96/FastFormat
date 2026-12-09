@@ -30,18 +30,19 @@ Unity Hub é instalado como pacote. Unity Editor exige login/licença e deve ser
 
 ## Sincronização com GitHub
 
-Execute **./scripts/sync.sh** no Arch que deve servir como origem. O comando atualiza inventários pacman/AUR, Snap (incluindo canais não padrão), Flatpak e npm global; também detecta launchers/AppImages fora do pacman e os registra em **packages/manual-apps.txt**. Captura alterações nos caminhos autorizados, mostra diretórios de configuração novos fora da allowlist, bloqueia padrões comuns de credenciais e faz commit + push para origin.
+Execute **./scripts/sync.sh** no Arch que deve servir como origem. O comando atualiza inventários pacman/AUR, Snap (incluindo canais não padrão), Flatpak e npm global; também detecta launchers/AppImages fora do pacman e os registra em **packages/manual-apps.txt**. Novos diretórios de configuração de apps são adicionados e capturados automaticamente, exceto perfis protegidos e dados de sessão. A checagem de credenciais pode bloquear o envio; se passar, o comando faz commit + push para origin.
 
 A sincronização só publica quando você executa o comando; ela não roda em segundo plano. O remoto precisa ser privado e a CLI do GitHub (gh) precisa estar autenticada.
 
-Para incluir um aplicativo novo, revise os arquivos e execute **./scripts/adopt-config.sh .config/NOME-DO-APP**. Perfis de navegador, GitHub CLI, Unity Hub, correio, dados do Codex e outros diretórios protegidos não podem ser adotados. Veja **docs/SECURITY.md**.
+Para incluir manualmente um diretório que foi protegido, use **./scripts/adopt-config.sh .config/NOME-DO-APP** somente depois de remover credenciais e dados pessoais. Apps desconhecidos podem precisar de uma receita de instalação em **packages/external-apps.md**. Veja **docs/SECURITY.md** para os filtros.
 
 ## Configurações incluídas
 
 - Umbriel: atalhos de janela/sessão, teclado US International customizado, touchpad, foco e monitores.
 - Noctalia: integrações, painel, launcher e atalhos do centro de controle.
 - Temas: GTK, Qt5/Qt6, Kvantum, fontes, cursores e fundos selecionados.
-- Aplicativos: Ghostty, Neovim, Fcitx5, zsh e Starship.
+- Aplicativos: Ghostty, LazyVim, Fcitx5, zsh/Starship, Dolphin/KDE, Dunst, Oguri e XSettingsD.
+- Preferências selecionadas do GitHub CLI, Mailcraft, Unity Hub e Codex; logins, sessões, caixas de e-mail e bancos de dados ficam fora do snapshot.
 - Um helper de wallpaper chamado pelo autostart do Umbriel.
 
 A configuração **config/home/.config/umbriel/outputs.toml** contém os monitores deste computador. Em outro equipamento, ajuste com **umbriel outputs**.
@@ -56,7 +57,7 @@ A configuração **config/home/.config/umbriel/outputs.toml** contém os monitor
 - **packages/manual-apps.txt**: inventário de aplicativos detectados por launchers, executáveis locais ou AppImage. É um relatório para revisão; a receita de instalação fica descrita em **packages/external-apps.md**.
 - **packages/external-apps.md**: aplicativos que exigem instalação ou login próprio.
 
-Apps fora do pacman/yay também entram no inventário: Snap, Flatpak, npm global, launchers locais, executáveis locais e AppImages. O script de restauração instala as fontes conhecidas; um app desconhecido fica no relatório para que sua origem seja revisada antes de automatizar a instalação. O app ChatGPT Desktop usa o instalador oficial da OpenAI para configurar o repositório assinado e instalar a versão atual. O GDScript Formatter usa o release oficial mais recente. O helper de wallpaper baixa somente o diretório Tokyo do projeto upstream quando solicitado. Nenhum deles fixa uma versão ou commit.
+Apps fora do pacman/yay também entram no inventário: Snap, Flatpak, npm global, launchers locais, executáveis locais e AppImages. O script de restauração instala as fontes conhecidas; um app desconhecido fica no relatório para que sua origem seja revisada antes de automatizar a instalação. O app ChatGPT Desktop usa o instalador oficial da OpenAI para configurar o repositório assinado e instalar a versão atual. O GDScript Formatter usa o release oficial mais recente. O helper de wallpaper baixa somente o diretório Tokyo do projeto upstream quando solicitado. Nenhum deles fixa uma versão ou commit. O arquivo `lazy-lock.json` do Neovim é preservado como parte das configurações do LazyVim.
 
 ## Archinstall
 
