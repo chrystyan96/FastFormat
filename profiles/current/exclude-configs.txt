@@ -1,0 +1,1 @@
+# Sem exclusões: usa também outputs.toml da máquina de origem.

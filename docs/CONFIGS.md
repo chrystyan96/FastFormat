@@ -44,4 +44,6 @@ Se uma origem allowlisted for apagada do HOME, a próxima captura remove seus ar
 
 **./scripts/apply-configs.sh --dry-run** mostra os destinos. **./scripts/apply-configs.sh** copia os arquivos e guarda a versão substituída em backups. Para reverter um arquivo, copie sua cópia do backup para o caminho original.
 
+O perfil `base` não aplica o layout de monitores da origem. O perfil `current` inclui esse layout junto com drivers e serviços atuais.
+
 A aplicação não apaga arquivos que não façam parte do perfil FastFormat.

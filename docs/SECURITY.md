@@ -9,3 +9,5 @@ A checagem automática bloqueia commit e push quando encontra padrões de creden
 Não adicione senhas, tokens GitHub, chaves privadas, configurações de Wi-Fi ou credenciais de serviços. Credenciais do Archinstall também devem ficar em arquivo local fora do Git.
 
 O inventário revela programas instalados e preferências do desktop; mantenha este repositório privado.
+
+`./scripts/sync.sh --dry-run` faz a captura em uma cópia temporária do repositório e apresenta a lista de alterações sem gravar no checkout ou enviar ao GitHub.

@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+DRY_RUN=0
+case "${1:-}" in
+  --dry-run) DRY_RUN=1; shift ;;
+  --help|-h) echo "Uso: ./scripts/sync.sh [--dry-run]"; exit 0 ;;
+esac
+if (($#)); then echo "Opção desconhecida: $1" >&2; exit 2; fi
 cd "$ROOT"
 command -v git >/dev/null || { echo "git não encontrado." >&2; exit 1; }
 command -v gh >/dev/null || { echo "Instale e autentique gh antes de sincronizar." >&2; exit 1; }
@@ -11,10 +17,37 @@ if [[ "$private" != "true" ]]; then
   exit 1
 fi
 git remote get-url origin >/dev/null 2>&1 || { echo "Configure origin para o repositório privado FastFormat." >&2; exit 1; }
-python3 "$ROOT/scripts/inventory.py"
-python3 "$ROOT/scripts/configs.py" scan
-python3 "$ROOT/scripts/configs.py" capture
-python3 "$ROOT/scripts/secret_scan.py"
+
+refresh_snapshot() {
+  local project_root="$1"
+  python3 "$project_root/scripts/inventory.py"
+  python3 "$project_root/scripts/configs.py" scan
+  python3 "$project_root/scripts/configs.py" capture
+  python3 "$project_root/scripts/secret_scan.py"
+}
+
+if ((DRY_RUN)); then
+  preview_tmp="$(mktemp -d)"
+  trap 'rm -rf -- "$preview_tmp"' EXIT
+  preview_root="$preview_tmp/FastFormat"
+  mkdir -p "$preview_root"
+  cp -a "$ROOT/." "$preview_root/"
+  refresh_snapshot "$preview_root"
+  git -C "$preview_root" add --all
+  git -C "$preview_root" diff --cached --check
+  if git -C "$preview_root" diff --cached --quiet; then
+    echo "Prévia concluída: nada mudaria; nenhum commit ou push feito."
+    exit 0
+  fi
+  branch="$(git branch --show-current)"
+  echo "Mudanças previstas para $branch -> origin:"
+  git -C "$preview_root" diff --cached --name-status
+  git -C "$preview_root" diff --cached --stat
+  echo "Prévia concluída: working tree e GitHub não foram alterados."
+  exit 0
+fi
+
+refresh_snapshot "$ROOT"
 git add --all
 git diff --cached --check
 if git diff --cached --quiet; then

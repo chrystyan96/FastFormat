@@ -137,7 +137,7 @@ def capture(home):
                     old.unlink()
     return captured
 
-def apply(home, dry_run):
+def apply(home, dry_run, excludes):
     if not SNAPSHOT.exists():
         print("Snapshot de configurações ausente.", file=sys.stderr)
         return 1
@@ -146,6 +146,9 @@ def apply(home, dry_run):
     changed = 0
     for src in sorted(p for p in SNAPSHOT.rglob("*") if p.is_file()):
         rel = src.relative_to(SNAPSHOT)
+        if rel.as_posix() in excludes:
+            print(f"skip profile-specific config {rel}")
+            continue
         template = rel.name.endswith(".template")
         dest_rel = rel.with_name(rel.name[:-9]) if template else rel
         if not valid_relative(dest_rel.as_posix()):
@@ -231,13 +234,16 @@ def main():
     parser.add_argument("path", nargs="?")
     parser.add_argument("--home", default=str(Path.home()))
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--exclude", action="append", default=[], help="caminho relativo a HOME que este perfil não deve aplicar")
     args = parser.parse_args()
     home = Path(args.home).expanduser()
     if args.action == "capture":
         print(f"Arquivos capturados: {capture(home)}")
         return 0
     if args.action == "apply":
-        return apply(home, args.dry_run)
+        if any(not valid_relative(item) for item in args.exclude):
+            parser.error("--exclude precisa ser um caminho relativo sem ..")
+        return apply(home, args.dry_run, set(args.exclude))
     if args.action == "scan":
         return scan(home)
     if not args.path:

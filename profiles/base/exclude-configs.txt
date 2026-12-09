@@ -1,0 +1,2 @@
+# Monitores ligados à máquina de origem.
+.config/umbriel/outputs.toml

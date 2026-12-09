@@ -10,8 +10,8 @@ As listas guardam nomes de pacotes, sem versões fixas. Pacman, yay, Snap e os i
 
 1. Instale o Arch com usuário normal e sudo.
 2. Clone o repositório privado e entre na pasta FastFormat.
-3. Execute **./install.sh** para instalar pacotes e aplicar configurações de usuário.
-4. Execute **./install.sh --full** para reproduzir também drivers, serviços e ferramentas externas deste computador.
+3. Execute **./install.sh --profile base** para instalar apps portáveis e aplicar configurações gerais.
+4. Execute **./install.sh --profile current** para reproduzir também hardware, serviços e apps externos desta máquina.
 
 O instalador faz backup dos arquivos substituídos em **~/.local/state/fastformat/backups/**. Ele não particiona discos, instala bootloader, remove pacotes nem reinicia.
 
@@ -19,7 +19,9 @@ O instalador faz backup dos arquivos substituídos em **~/.local/state/fastforma
 
 | Comando | O que faz |
 | --- | --- |
-| **./install.sh** | Atualiza o sistema, instala pacman/AUR e aplica configs autorizadas. |
+| **./install.sh --profile base** | Atualiza o sistema, instala pacman/AUR e aplica configs portáveis; perfil padrão. |
+| **./install.sh --profile current** ou **--full** | Acrescenta drivers, serviços, apps externos e configurações específicas desta máquina. |
+| **./install.sh --dry-run** | Mostra pacotes, serviços e arquivos que seriam instalados/aplicados sem alterar o sistema. |
 | **./install.sh --current-hardware** | Instala o perfil de drivers Intel + NVIDIA deste computador. |
 | **./install.sh --services** | Copia a configuração greetd e habilita os serviços listados em system/services.txt. |
 | **./install.sh --user-apps** | Instala os apps externos declarados: ChatGPT Desktop oficial, snaps, .NET LTS atual e GDScript Formatter oficial mais recente. |
@@ -31,6 +33,8 @@ Unity Hub é instalado como pacote. Unity Editor exige login/licença e deve ser
 ## Sincronização com GitHub
 
 Execute **./scripts/sync.sh** no Arch que deve servir como origem. O comando atualiza inventários pacman/AUR, pacotes de app que estavam marcados como dependências, Snap (incluindo canais não padrão), Flatpak, npm global e instaladores externos; também detecta launchers/AppImages fora do pacman e os registra em **packages/manual-apps.txt**. Ao remover um app, ele sai do respectivo inventário. Se os arquivos de configuração dele também forem removidos do HOME, o snapshot os apaga; se o app deixar a pasta de preferências para trás, ela continua guardada. Novos diretórios de configuração de apps são adicionados e capturados automaticamente, exceto perfis protegidos e dados de sessão. A checagem de credenciais pode bloquear o envio; se passar, o comando faz commit + push para origin.
+
+Use **./scripts/sync.sh --dry-run** para gerar a prévia num diretório temporário. Ele mostra arquivos que entrariam, mudariam ou sairiam, sem mexer no repositório local nem publicar no GitHub.
 
 A sincronização só publica quando você executa o comando; ela não roda em segundo plano. O remoto precisa ser privado e a CLI do GitHub (gh) precisa estar autenticada.
 
@@ -45,7 +49,7 @@ Para incluir manualmente um diretório que foi protegido, use **./scripts/adopt-
 - Preferências selecionadas do GitHub CLI, Mailcraft, Unity Hub e Codex; logins, sessões, caixas de e-mail e bancos de dados ficam fora do snapshot.
 - Um helper de wallpaper chamado pelo autostart do Umbriel.
 
-A configuração **config/home/.config/umbriel/outputs.toml** contém os monitores deste computador. Em outro equipamento, ajuste com **umbriel outputs**.
+A configuração **config/home/.config/umbriel/outputs.toml** contém os monitores deste computador. O perfil `base` a deixa de fora; o perfil `current` a aplica. Para outro equipamento, gere os monitores com **umbriel outputs**.
 
 ## Fontes dos programas
 
