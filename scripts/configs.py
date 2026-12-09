@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ALLOWLIST = ROOT / "config/allowlist.txt"
 SNAPSHOT = ROOT / "config/home"
 SKIP_DIRS = {".git", "cache", "caches", "code cache", "gpucache", "crashpad", "crash reports", "indexeddb", "local storage", "session storage", "sessions", "service worker", "logs"}
-SKIP_NAMES = re.compile(r"(cookie|credential|secret|token|history|keyring|password|private[.]key|oauth|account|license|entitlement|(^|[._-])auth([._-]|$)|^hosts[.]yml$)", re.IGNORECASE)
+SKIP_NAMES = re.compile(r"(cookie|credential|secret|token|history|keyring|password|private[.]key|oauth|account|license|entitlement|zcompdump|(^|[._-])auth([._-]|$)|^hosts[.]yml$)", re.IGNORECASE)
 SKIP_SUFFIXES = (".db", ".sqlite", ".sqlite3", ".db-wal", ".db-shm", ".pem", ".key", ".p12", ".pfx", ".log")
 PROTECTED_CONFIGS = {
     "agents", "aws", "codex", "gh", "mozilla", "firefox", "chromium", "google-chrome", "brave",
