@@ -83,6 +83,16 @@ def normalized_bytes(source, home, relative):
         return text.replace(normalized_home, "@@HOME@@/").encode("utf-8"), True
     return text.encode("utf-8"), False
 
+def prune_snapshot_path(destination):
+    snapshot_root = SNAPSHOT.resolve()
+    target = destination.resolve(strict=False)
+    if target != snapshot_root and snapshot_root not in target.parents:
+        raise ValueError(f"Destino fora do snapshot: {destination}")
+    if destination.is_symlink() or destination.is_file():
+        destination.unlink()
+    elif destination.is_dir():
+        shutil.rmtree(destination)
+
 def capture(home):
     captured = 0
     for item in entries():
@@ -93,13 +103,22 @@ def capture(home):
         source = home / rel
         destination = SNAPSHOT / rel
         if source.is_symlink():
-            print(f"Ignorando link simbólico: {rel}")
+            if destination.exists() or destination.is_symlink():
+                prune_snapshot_path(destination)
+                print(f"Removido do snapshot (origem virou link): {rel}")
             continue
         if source.is_file():
+            if skipped(source, rel):
+                if destination.exists() or destination.is_symlink():
+                    prune_snapshot_path(destination)
+                continue
             files = [(source, Path("."))]
         elif source.is_dir():
             files = list(walk_allowed(source, rel))
         else:
+            if destination.exists() or destination.is_symlink():
+                prune_snapshot_path(destination)
+                print(f"Removido do snapshot (origem ausente): {rel}")
             continue
         expected = set()
         for src, subpath in files:

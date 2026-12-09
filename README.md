@@ -4,7 +4,7 @@ FastFormat recria uma instalação pessoal do Arch Linux: instala os programas a
 
 O perfil atual usa Umbriel como compositor, Noctalia Shell e Noctalia Greeter. Configurações antigas do Hyprland, Waybar, Rofi e wlogout ficam fora do perfil padrão.
 
-As listas guardam nomes de pacotes, sem versões fixas. Pacman, yay, Snap, NVM e o instalador .NET buscam as versões disponíveis no momento da instalação.
+As listas guardam nomes de pacotes, sem versões fixas. Pacman, yay, Snap e os instaladores externos buscam as versões disponíveis no momento da instalação.
 
 ## Início rápido
 
@@ -22,7 +22,7 @@ O instalador faz backup dos arquivos substituídos em **~/.local/state/fastforma
 | **./install.sh** | Atualiza o sistema, instala pacman/AUR e aplica configs autorizadas. |
 | **./install.sh --current-hardware** | Instala o perfil de drivers Intel + NVIDIA deste computador. |
 | **./install.sh --services** | Copia a configuração greetd e habilita os serviços listados em system/services.txt. |
-| **./install.sh --user-apps** | Instala apps externos: ChatGPT Desktop oficial, snaps, Node estável atual via NVM, .NET LTS atual e GDScript Formatter oficial mais recente. |
+| **./install.sh --user-apps** | Instala os apps externos declarados: ChatGPT Desktop oficial, snaps, .NET LTS atual e GDScript Formatter oficial mais recente. |
 | **./install.sh --wallpaper** | Baixa do upstream os arquivos Tokyo usados pelo autostart do wallpaper. |
 | **./install.sh --full** | Ativa todas as opções acima. |
 
@@ -30,7 +30,7 @@ Unity Hub é instalado como pacote. Unity Editor exige login/licença e deve ser
 
 ## Sincronização com GitHub
 
-Execute **./scripts/sync.sh** no Arch que deve servir como origem. O comando atualiza inventários pacman/AUR, Snap (incluindo canais não padrão), Flatpak e npm global; também detecta launchers/AppImages fora do pacman e os registra em **packages/manual-apps.txt**. Novos diretórios de configuração de apps são adicionados e capturados automaticamente, exceto perfis protegidos e dados de sessão. A checagem de credenciais pode bloquear o envio; se passar, o comando faz commit + push para origin.
+Execute **./scripts/sync.sh** no Arch que deve servir como origem. O comando atualiza inventários pacman/AUR, pacotes de app que estavam marcados como dependências, Snap (incluindo canais não padrão), Flatpak, npm global e instaladores externos; também detecta launchers/AppImages fora do pacman e os registra em **packages/manual-apps.txt**. Ao remover um app, ele sai do respectivo inventário. Se os arquivos de configuração dele também forem removidos do HOME, o snapshot os apaga; se o app deixar a pasta de preferências para trás, ela continua guardada. Novos diretórios de configuração de apps são adicionados e capturados automaticamente, exceto perfis protegidos e dados de sessão. A checagem de credenciais pode bloquear o envio; se passar, o comando faz commit + push para origin.
 
 A sincronização só publica quando você executa o comando; ela não roda em segundo plano. O remoto precisa ser privado e a CLI do GitHub (gh) precisa estar autenticada.
 
@@ -50,11 +50,13 @@ A configuração **config/home/.config/umbriel/outputs.toml** contém os monitor
 ## Fontes dos programas
 
 - **packages/pacman.txt**: pacotes dos repositórios configurados.
+- **packages/pacman-extra.txt**: apps/dependências de app instalados, mesmo quando pacman os marcou como dependências.
 - **packages/aur.txt**: pacotes AUR; yay é preparado pelo instalador.
 - **packages/hardware-current.txt**: drivers específicos deste computador.
 - **packages/snap.txt**, **packages/flatpak.txt** e **packages/npm-global.txt**: aplicativos e ferramentas desses gerenciadores.
 - **packages/snap-channels.txt**: canal de atualização quando diferente de `latest/stable`; não fixa versão.
 - **packages/manual-apps.txt**: inventário de aplicativos detectados por launchers, executáveis locais ou AppImage. É um relatório para revisão; a receita de instalação fica descrita em **packages/external-apps.md**.
+- **packages/external-install.txt**: apps de instaladores próprios presentes agora; se forem removidos, deixam de ser reinstalados.
 - **packages/external-apps.md**: aplicativos que exigem instalação ou login próprio.
 
 Apps fora do pacman/yay também entram no inventário: Snap, Flatpak, npm global, launchers locais, executáveis locais e AppImages. O script de restauração instala as fontes conhecidas; um app desconhecido fica no relatório para que sua origem seja revisada antes de automatizar a instalação. O app ChatGPT Desktop usa o instalador oficial da OpenAI para configurar o repositório assinado e instalar a versão atual. O GDScript Formatter usa o release oficial mais recente. O helper de wallpaper baixa somente o diretório Tokyo do projeto upstream quando solicitado. Nenhum deles fixa uma versão ou commit. O arquivo `lazy-lock.json` do Neovim é preservado como parte das configurações do LazyVim.

@@ -1,0 +1,5 @@
+# Apps fora de pacman/yay presentes nesta instalação; nomes sem versões.
+chatgpt
+dotnet
+dynamic-wallpaper
+gdscript-formatter

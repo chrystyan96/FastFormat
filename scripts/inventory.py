@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
+import os
 import subprocess
 from pathlib import Path
 import re
@@ -9,6 +10,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {"hyprpolkitagent", "xdg-desktop-portal-hyprland", "chatgpt-bin"}
 HARDWARE = {"intel-media-driver", "intel-ucode", "libva-intel-driver", "nvidia-open-dkms", "nvidia-utils", "vulkan-intel"}
+PACMAN_APP_DEPENDENCIES = {"nodejs", "npm"}
 SNAP_BASES = {"bare", "core", "core18", "core20", "core22", "core24", "snapd", "gnome-46-2404", "gtk-common-themes"}
 
 def query(*args):
@@ -117,12 +119,14 @@ def main():
     pacman = sorted(explicit & arch_repo_packages - HARDWARE)
     aur = sorted(explicit - arch_repo_packages - HARDWARE)
     hardware = sorted(installed & HARDWARE)
+    pacman_app_dependencies = sorted(installed & PACMAN_APP_DEPENDENCIES)
     if "xdg-desktop-portal-umbriel-git" in installed:
         aur.append("xdg-desktop-portal-umbriel-git")
     pacman.append("curl")
     write_list("packages/pacman.txt", "# Pacotes dos repositórios configurados; nomes sem versões.", pacman)
     write_list("packages/aur.txt", "# Pacotes AUR; nomes sem versões. yay é preparado pelo instalador.", aur)
     write_list("packages/hardware-current.txt", "# Drivers do hardware atual Intel + NVIDIA; use apenas em hardware compatível.", hardware)
+    write_list("packages/pacman-extra.txt", "# Apps/dependências de app presentes, mesmo se pacman os marcou como dependências; nomes sem versões.", pacman_app_dependencies)
     snap = []
     snap_channels = []
     lines = query("snap", "list")
@@ -146,9 +150,23 @@ def main():
         if name and name not in {"node_modules", "npm", "node-gyp", "nopt", "semver"}:
             npm.append(name)
     write_list("packages/npm-global.txt", "# Pacotes npm globais; nomes sem versões.", npm)
+    external_installs = []
+    if "chatgpt-bin" in installed:
+        external_installs.append("chatgpt")
+    dotnet_binary = Path.home() / ".dotnet/dotnet"
+    if dotnet_binary.is_file() and os.access(dotnet_binary, os.X_OK):
+        external_installs.append("dotnet")
+    formatter_binary = Path.home() / ".local/bin/gdscript-formatter"
+    if formatter_binary.is_file() and os.access(formatter_binary, os.X_OK):
+        external_installs.append("gdscript-formatter")
+    if (Path("/usr/share/dynamic-wallpaper/images/tokyo").is_dir()
+            and (Path.home() / ".local/bin/start-dwall").is_file()
+            and os.access(Path.home() / ".local/bin/start-dwall", os.X_OK)):
+        external_installs.append("dynamic-wallpaper")
+    write_list("packages/external-install.txt", "# Apps fora de pacman/yay presentes nesta instalação; nomes sem versões.", external_installs)
     unmanaged = unmanaged_desktop_apps(Path.home())
     write_list("packages/manual-apps.txt", "# Apps detectados por launchers, executáveis locais ou AppImage; apenas inventário, revisar fonte de instalação.", unmanaged)
-    print(f"pacman: {len(pacman)}; AUR: {len(aur)}; hardware: {len(hardware)}; Snap: {len(snap)}; Flatpak: {len(flatpak)}; launchers/AppImage externos: {len(unmanaged)}")
+    print(f"pacman: {len(pacman)}; AUR: {len(aur)}; hardware: {len(hardware)}; Snap: {len(snap)}; Flatpak: {len(flatpak)}; installs externos: {len(external_installs)}; launchers/AppImage externos: {len(unmanaged)}")
 
 if __name__ == "__main__":
     main()

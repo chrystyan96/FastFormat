@@ -38,6 +38,8 @@ O snapshot também inclui configurações do Ghostty, Zsh/Starship, LazyVim, Dol
 
 O lockfile do LazyVim é mantido como configuração do editor. O pacote Neovim e os outros apps continuam sem versões fixas.
 
+Se uma origem allowlisted for apagada do HOME, a próxima captura remove seus arquivos do snapshot. Desinstalar apenas o app preserva as preferências que o próprio desinstalador deixou no HOME.
+
 ## Aplicar e desfazer
 
 **./scripts/apply-configs.sh --dry-run** mostra os destinos. **./scripts/apply-configs.sh** copia os arquivos e guarda a versão substituída em backups. Para reverter um arquivo, copie sua cópia do backup para o caminho original.

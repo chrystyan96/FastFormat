@@ -1,0 +1,3 @@
+# Apps/dependências de app presentes, mesmo se pacman os marcou como dependências; nomes sem versões.
+nodejs
+npm
