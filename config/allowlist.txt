@@ -1,0 +1,15 @@
+# Caminhos relativos a HOME que podem ser sincronizados. Um caminho por linha.
+.config/umbriel
+.config/noctalia
+.config/ghostty
+.config/zsh
+.config/nvim
+.config/gtk-3.0
+.config/qt5ct
+.config/qt6ct
+.config/Kvantum
+.config/fcitx5/profile
+.config/xkb
+.config/assets/backgrounds
+.local/bin/start-dwall
+.zshrc

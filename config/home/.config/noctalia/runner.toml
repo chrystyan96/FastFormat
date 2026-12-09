@@ -1,0 +1,6 @@
+[shell.launcher.dmenu.entry.run]
+label = "Executar comando"
+prefix = "run"
+glyph = "terminal"
+freeform = true
+exec = "{query}"

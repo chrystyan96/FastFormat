@@ -1,0 +1,6 @@
+// Ajusta apenas Shift+' no layout US International: aspas duplas literais.
+// As outras teclas continuam usando us(intl), incluindo dead keys e cedilha.
+partial alphanumeric_keys
+xkb_symbols "us_intl_quotes" {
+    key <AC11> { [ dead_acute, quotedbl, apostrophe, quotedbl ] };
+};

@@ -1,0 +1,39 @@
+# Configurações e instalação
+
+## Ambiente gráfico
+
+A sessão salva é Umbriel com Noctalia Shell e Noctalia Greeter. Umbriel controla janelas, teclas, áreas de trabalho, entrada e monitores. Noctalia controla painel, launcher e integrações.
+
+Atalhos principais:
+
+- Mod+T: Ghostty
+- Mod+F: Dolphin
+- Mod+B: Firefox
+- Mod+C: ChatGPT
+- Mod+U: Unity Hub
+- Mod+E: Mailspring
+- Mod+Space: launcher Noctalia
+- Mod+Q: fechar janela
+- Mod+Shift+Q: sair da sessão
+- Mod+setas: mudar foco
+- Mod+Shift+setas: mover janela
+- Mod+1..0: áreas de trabalho 1 a 10
+- Teclas de mídia: volume, microfone e controle de mídia Noctalia
+
+A configuração completa está em **config/home/.config/umbriel/config.toml.template**.
+
+## Teclado
+
+Umbriel usa us(intl) com custom:us_intl_quotes, taxa de repetição 25 e atraso 300 ms. A regra de XKB está em **config/home/.config/xkb**. Fcitx5 salva o perfil de entrada em **config/home/.config/fcitx5/profile**.
+
+## Temas
+
+GTK, Qt e Kvantum selecionam tema escuro, cores Catppuccin, ícones Tela e JetBrains Mono Nerd Font. Fontes e pacotes de tema aparecem nas listas de programas.
+
+Os fundos selecionados em **.config/assets/backgrounds** são copiados. Os layouts de monitor podem precisar de ajuste em outro equipamento.
+
+## Aplicar e desfazer
+
+**./scripts/apply-configs.sh --dry-run** mostra os destinos. **./scripts/apply-configs.sh** copia os arquivos e guarda a versão substituída em backups. Para reverter um arquivo, copie sua cópia do backup para o caminho original.
+
+A aplicação não apaga arquivos que não façam parte do perfil FastFormat.

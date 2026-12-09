@@ -1,0 +1,2 @@
+# Aplicativos Snap; sem canal ou versão fixos.
+mailspring

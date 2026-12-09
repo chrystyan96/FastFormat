@@ -1,0 +1,244 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """[\
+${custom.dev_folder_indicator}$directory${custom.folder_number}\
+${custom.main_branch}$git_branch\
+${custom.venv_on}${custom.venv_off}\
+${custom.npm_installed}\
+${custom.untracked_git_files}\
+$git_status$git_metrics$git_commit$git_state\
+$sudo $status\
+](bg:black)\
+$character\
+"""
+right_format = """\
+$jobs\
+$cmd_duration\
+$python\
+$java\
+$nodejs\
+$golang\
+$php\
+$rust\
+$cpp\
+$c\
+$dotnet\
+${custom.js}\
+${custom.ts}\
+${custom.angular}\
+${custom.react}\
+${custom.react_native}\
+"""
+add_newline = true
+
+# LEFT SIDE---------------------------------------------------------------------
+[character]  # ▓▒░    nerdfont ids start with `nf-ple-`
+success_symbol = "[ ](fg:black)"
+error_symbol = "[ ](fg:red)"
+vimcmd_symbol = "[ ](fg:cyan)"
+
+[status]  # exit code
+disabled = false
+format = "[ $status ]($style)"
+style = "fg:bold 255 bg:red"  # 255 as ansi enforces white regardless of terminal theme
+
+[sudo]
+disabled = false
+style = "fg:#f1800e bg:black"
+symbol = " "
+format = "[ $symbol]($style)"
+
+[directory]
+truncation_length = 2
+truncation_symbol = "/"
+read_only = "󰌾  "
+read_only_style = "fg:red bg:black"
+style = "fg:cyan bg:black bold"
+format = "[$path]($style) [$read_only]($read_only_style)"
+
+[directory.substitutions]
+# General
+"Library/Mobile Documents/com~apple~CloudDocs" = "󰀸 "
+"~/Desktop" = "/󰇄 "
+"~/Developer" = "/󱁤 "
+"~" = "/ "
+# my perma-repos
+".config" = " "
+"Notes" = " "
+".password-store" = " "
+"phd-data-analysis" = "󰄨 "
+"writing-vault" = " "
+
+[custom.folder_number]
+description = "Number of files (and folders) in the current working directory"
+when = "true"  # always show it
+command = "find . -mindepth 1 -maxdepth 1 -not -name '.git' -not -name '.DS_Store' -not -name '.localized' -not -name 'Icon?' -not -name '~$*.docx' | wc -l"
+format = "[󰝰 $output ]($style)"
+style = "fg:yellow bg:black"
+
+[custom.dev_folder_indicator]
+description = """Indicate if in a subfolder of my local repo folder. Helps
+differentiating between my local Alfred workflows and their respective repos."""
+format = "[ 󱁤 ]($style)"
+when = "[[ $PWD == $HOME/Developer/* ]]"
+style = "fg:cyan bold bg:black"
+
+[custom.venv_on]
+description = "venv is not active"
+format = "[ 󱥒 ]($style)"
+when = '[[ -n "$VIRTUAL_ENV" ]]'
+style = "fg:yellow bold bg:black"
+
+[custom.venv_off]
+description = "venv is not active"
+format = "[ 󱥓 ]($style)"
+when = '[[ -z "$VIRTUAL_ENV" ]] && [[ -d ".venv" ]]'
+style = "fg:red bold bg:black"
+
+[custom.npm_installed]
+description = "Indicate if `npm install` has not been run yet."
+format = "[ 󱎘  ]($style)"
+when = '[[ -f "package.json" ]] && jq ".main // error(\"\")" package.json && [[ ! -d "node_modules" ]]'
+style = "fg:red bold bg:black"
+
+# GIT COMPONENTS----------------------------------------------------------------
+[custom.main_branch]
+description = 'since "ignore_branches" fully hides git_branch component, still showing the symbol'
+when = "[[ $(git branch --show-current) == 'main' ]]"
+format = " [ ](fg:purple bg:black bold)"
+
+[git_status]  # files
+untracked = "[ ?$count](fg:green bg:black)"
+stashed = "[ 󰜦 $count](fg:cyan bg:black)"
+deleted = "[ -$count](fg:red bg:black)"  # `deleted` -> unstaged as well as staged deletion
+modified = "[ ~$count](fg:#fa881e bg:black)"
+renamed = "[ 󰑕 $count](fg:blue bg:black)"
+staged = "[ 󰐖 $count](fg:green bg:black)"
+conflicted = "[  $count](fg:red bg:black)"
+diverged = "[ 󰞇 $count](fg:red bg:black)"
+ahead = "[ 󰶣$count](fg:cyan bg:black)"
+behind = "[ 󰶡$count](fg:yellow bg:black)"
+style = "bg:black"
+format = "[($ahead_behind$conflicted$stashed$staged$untracked$renamed$modified$deleted )]($style)"
+
+[git_state]  # conflicts or rebasing
+style = "fg:yellow bold bg:black"
+format = ' \([$state( $progress_current/$progress_total)]($style)\)'
+
+[git_commit]  # checkout
+style = "fg:purple bg:black bold"
+only_detached = true
+format = " [ $hash]($style)"
+
+[git_branch]  # branch
+only_attached = true
+style = "fg:purple bg:black bold"
+format = " [ $branch]($style)"
+ignore_branches = ["main"]
+
+# putting a variable into round bracket ensures that the bracket content is
+# only shown when the variable is set. `bright-black` is effectively gray.
+[git_metrics]  # lines
+disabled = false
+format = """\
+([\\(](fg:bright-black bg:black)\
+[(+$added)](fg:green bg:black)\
+[/](fg:bright-black bg:black)\
+[(-$deleted)](fg:red bg:black)\
+[\\)](fg:bright-black bg:black))\
+"""
+
+# RIGHT SIDE--------------------------------------------------------------------
+[cmd_duration]
+min_time = 3000
+format = "[󰔟 $duration](bold cyan)"
+
+[python]
+format = " [${symbol}${pyenv_prefix}($version)]($style) "
+version_format = "$major.$minor"
+symbol = " "
+style = "bold yellow"
+
+[java]
+format = " [$symbol($version)]($style) "
+version_format = "$major.$minor"
+symbol = " "
+style = "bold red"
+
+[nodejs]
+symbol = " "
+format = " [$symbol($version)]($style) "
+version_format = "$major.$minor"
+style = "bold green"
+
+[golang]
+symbol = " "
+format = " [$symbol($version)]($style) "
+version_format = "$major.$minor"
+style = "bold cyan"
+
+[php]
+symbol = " "
+format = " [$symbol($version)]($style) "
+version_format = "$major.$minor"
+style = "bold purple"
+
+[rust]
+symbol = " "
+format = " [$symbol($version)]($style) "
+version_format = "$major.$minor"
+style = "bold red"
+
+[cpp]
+symbol = " "
+format = " [$symbol($version)]($style) "
+version_format = "$major.$minor"
+style = "bold blue"
+
+[c]
+symbol = " "
+format = " [$symbol($version)]($style) "
+version_format = "$major.$minor"
+style = "bold blue"
+
+[dotnet]
+symbol = "󰪮 "
+format = " [$symbol($version)]($style) "
+version_format = "$major.$minor"
+style = "bold blue"
+
+# JS and TS are distinguished by source files; Node.js above shows the runtime.
+[custom.js]
+description = "JavaScript project files"
+command = "printf JS"
+when = "find . -maxdepth 1 -type f \\( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.jsx' \\) -print -quit | grep -q ."
+format = " [󰌞 $output]($style) "
+style = "bold yellow"
+
+[custom.ts]
+description = "TypeScript project files"
+command = "printf TS"
+when = "find . -maxdepth 1 -type f \\( -name '*.ts' -o -name '*.mts' -o -name '*.cts' -o -name '*.tsx' \\) -print -quit | grep -q ."
+format = " [󰛦 $output]($style) "
+style = "bold blue"
+
+[custom.angular]
+description = "Angular project"
+command = "printf Angular"
+when = "jq -e '((.dependencies // {}) + (.devDependencies // {})) | has(\"@angular/core\")' package.json >/dev/null 2>&1"
+format = " [ $output]($style) "
+style = "bold red"
+
+[custom.react]
+description = "React project"
+command = "printf React"
+when = "jq -e '((.dependencies // {}) + (.devDependencies // {})) | has(\"react\")' package.json >/dev/null 2>&1 && ! jq -e '((.dependencies // {}) + (.devDependencies // {})) | has(\"react-native\")' package.json >/dev/null 2>&1"
+format = " [ $output]($style) "
+style = "bold cyan"
+
+[custom.react_native]
+description = "React Native project"
+command = "printf React Native"
+when = "jq -e '((.dependencies // {}) + (.devDependencies // {})) | has(\"react-native\")' package.json >/dev/null 2>&1"
+format = " [ $output]($style) "
+style = "bold magenta"

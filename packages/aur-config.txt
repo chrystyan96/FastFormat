@@ -1,0 +1,3 @@
+# Temas necessários pelas preferências GTK atuais.
+catppuccin-gtk-theme-mocha
+tela-circle-icon-theme-dracula-git

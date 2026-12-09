@@ -1,0 +1,10 @@
+# Serviços habilitados neste computador
+NetworkManager.service
+bluetooth.service
+cronie.service
+cups.service
+power-profiles-daemon.service
+sshd.service
+snapd.socket
+greetd.service
+fstrim.timer

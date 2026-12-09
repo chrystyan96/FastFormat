@@ -1,0 +1,3 @@
+Locale observado: C.UTF-8
+Fuso observado: America/Bahia
+Teclado gráfico: us(intl), custom:us_intl_quotes

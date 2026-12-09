@@ -1,0 +1,4 @@
+# Apps detectados por launchers, executáveis locais ou AppImage; apenas inventário, revisar fonte de instalação.
+Unity Editor
+gdscript-formatter (binário local)
+unity (binário local)

@@ -1,0 +1,9 @@
+# Pacotes AUR; nomes sem versões. yay é preparado pelo instalador.
+bibata-cursor-theme
+oguri-git
+plymouth-themes-adi1090x-git
+snapd
+umbriel-git
+unityhub
+xdg-desktop-portal-umbriel-git
+zscroll-git

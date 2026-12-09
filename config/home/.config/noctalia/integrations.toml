@@ -1,0 +1,21 @@
+[hooks]
+# Keep display idle inhibition enabled whenever Noctalia starts.
+started = "noctalia msg caffeine-enable"
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "prponkshe/umbriel-displays:control-center"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "power_profile"

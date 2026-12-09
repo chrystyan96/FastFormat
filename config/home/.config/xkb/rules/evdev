@@ -1,0 +1,3 @@
+! include %S/evdev
+! option = symbols
+custom:us_intl_quotes = +custom(us_intl_quotes)

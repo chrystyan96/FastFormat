@@ -1,0 +1,2 @@
+# Canais Snap diferentes de latest/stable; sem versões fixas.
+mailspring latest/edge

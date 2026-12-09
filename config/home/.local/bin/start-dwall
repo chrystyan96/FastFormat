@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+wallpaper_dir=/usr/share/dynamic-wallpaper/images/tokyo
+oguri_config="$HOME/.config/oguri/config"
+wallpaper="$wallpaper_dir/$(date +%H).jpg"
+
+if [ ! -r "$wallpaper" ]; then
+    printf 'Wallpaper not found: %s\n' "$wallpaper" >&2
+    exit 1
+fi
+
+mkdir -p "$(dirname "$oguri_config")"
+temp_config=$(mktemp "${oguri_config}.XXXXXX")
+printf '[output *]\nimage=%s\n' "$wallpaper" > "$temp_config"
+mv "$temp_config" "$oguri_config"
+
+if ! pgrep -x oguri >/dev/null; then
+    /usr/bin/oguri >>"$HOME/.cache/oguri-autostart.log" 2>&1 &
+fi
+
+# Keep Dwall's cache in sync; Oguri already displays this hour's image.
+(sleep 2; /usr/bin/dwall -s tokyo >>"$HOME/.cache/dwall-autostart.log" 2>&1) &

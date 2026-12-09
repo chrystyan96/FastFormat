@@ -1,0 +1,7 @@
+# Drivers do hardware atual Intel + NVIDIA; use apenas em hardware compatível.
+intel-media-driver
+intel-ucode
+libva-intel-driver
+nvidia-open-dkms
+nvidia-utils
+vulkan-intel
