@@ -41,3 +41,5 @@
 .config/kitty
 .config/nemo
 .config/yay
+.config/joplin-desktop
+.config/sticky

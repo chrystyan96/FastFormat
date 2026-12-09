@@ -46,6 +46,7 @@ inotify-tools
 jq
 kitty
 kvantum
+libvips
 linux
 linux-firmware
 linux-headers
@@ -128,5 +129,6 @@ vlc
 wl-clipboard
 xdg-user-dirs
 xorg-xrandr
+xpad
 zoxide
 zsh

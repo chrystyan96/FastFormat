@@ -1,5 +1,7 @@
 # Pacotes AUR; nomes sem versões. yay é preparado pelo instalador.
 bibata-cursor-theme
+joplin
+joplin-desktop
 oguri-git
 plymouth-themes-adi1090x-git
 snapd

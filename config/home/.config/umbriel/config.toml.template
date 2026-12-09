@@ -203,6 +203,7 @@ name = "magic"
 "Mod+C" = { action = "spawn chatgpt", repeat = false }
 "Mod+U" = { action = "spawn unityhub", repeat = false }
 "Mod+E" = { action = "spawn mailspring", repeat = false }
+"Mod+N" = { action = "spawn joplin-desktop", repeat = false }
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Shift+Q" = "session-quit"

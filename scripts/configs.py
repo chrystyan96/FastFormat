@@ -17,7 +17,7 @@ SKIP_NAMES = re.compile(r"(cookie|credential|secret|token|history|keyring|passwo
 SKIP_SUFFIXES = (".db", ".sqlite", ".sqlite3", ".db-wal", ".db-shm", ".pem", ".key", ".p12", ".pfx", ".log")
 PROTECTED_CONFIGS = {
     "agents", "aws", "codex", "gh", "mozilla", "firefox", "chromium", "google-chrome", "brave",
-    "unityhub", "unity-hub", "unity3d", "mailcraft", "orbit-mail", "thunderbird", "pulse", "dconf",
+    "unityhub", "unity-hub", "unity3d", "joplin", "mailcraft", "orbit-mail", "thunderbird", "pulse", "dconf",
     "ibus", "fcitx", "snap", "session", "go", "git", "hypr", "waybar", "rofi", "wlogout",
     "keyrings", "password-store", "keepassxc", "seahorse", "insomnia", "postman", "syncthing",
 }
@@ -75,6 +75,13 @@ def normalized_bytes(source, home, relative):
         try:
             settings = json.loads(text)
             settings.pop("developerData", None)
+            text = json.dumps(settings, indent=2, ensure_ascii=False) + "\n"
+        except (json.JSONDecodeError, TypeError):
+            pass
+    if relative.as_posix() == ".config/joplin-desktop/settings.json":
+        try:
+            settings = json.loads(text)
+            settings.pop("api.token", None)
             text = json.dumps(settings, indent=2, ensure_ascii=False) + "\n"
         except (json.JSONDecodeError, TypeError):
             pass

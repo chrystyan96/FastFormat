@@ -1,0 +1,379 @@
+2026-12-09 18:52:06: Performance: main: Start at 0.64s
+2026-12-09 18:52:06: Performance: app/start: Start at 0.67s
+2026-12-09 18:52:06: Performance: BaseApplication/start: Start at 0.67s
+2026-12-09 18:52:06: App: Profile directory: @@HOME@@/.config/joplin-desktop
+2026-12-09 18:52:06: App: Root profile directory: @@HOME@@/.config/joplin-desktop
+2026-12-09 18:52:06: Database was open successfully
+2026-12-09 18:52:06: sqlite-vec extension loaded
+2026-12-09 18:52:06: Checking for database schema update...
+2026-12-09 18:52:07: Current database version <null>
+2026-12-09 18:52:07: Upgrading database from version 0
+2026-12-09 18:52:07: Converting database to version 1
+2026-12-09 18:52:07: Converting database to version 2
+2026-12-09 18:52:07: Converting database to version 3
+2026-12-09 18:52:07: Converting database to version 4
+2026-12-09 18:52:07: Converting database to version 5
+2026-12-09 18:52:07: Converting database to version 6
+2026-12-09 18:52:07: Converting database to version 7
+2026-12-09 18:52:07: Converting database to version 8
+2026-12-09 18:52:07: Converting database to version 9
+2026-12-09 18:52:07: Converting database to version 10
+2026-12-09 18:52:07: Converting database to version 11
+2026-12-09 18:52:07: Converting database to version 12
+2026-12-09 18:52:07: Converting database to version 13
+2026-12-09 18:52:07: Converting database to version 14
+2026-12-09 18:52:07: Converting database to version 15
+2026-12-09 18:52:07: Converting database to version 16
+2026-12-09 18:52:07: Converting database to version 17
+2026-12-09 18:52:07: Converting database to version 18
+2026-12-09 18:52:07: Converting database to version 19
+2026-12-09 18:52:07: Converting database to version 20
+2026-12-09 18:52:07: Converting database to version 21
+2026-12-09 18:52:07: Converting database to version 22
+2026-12-09 18:52:07: Converting database to version 23
+2026-12-09 18:52:07: Converting database to version 24
+2026-12-09 18:52:07: Converting database to version 25
+2026-12-09 18:52:07: Converting database to version 26
+2026-12-09 18:52:07: Converting database to version 27
+2026-12-09 18:52:07: Converting database to version 28
+2026-12-09 18:52:07: Converting database to version 29
+2026-12-09 18:52:07: Converting database to version 30
+2026-12-09 18:52:07: Converting database to version 31
+2026-12-09 18:52:07: Converting database to version 32
+2026-12-09 18:52:07: Converting database to version 33
+2026-12-09 18:52:07: Converting database to version 34
+2026-12-09 18:52:07: Migration failed with fallback and will not be repeated - saving version number
+2026-12-09 18:52:07: Converting database to version 35
+2026-12-09 18:52:07: Converting database to version 36
+2026-12-09 18:52:07: Converting database to version 37
+2026-12-09 18:52:07: Converting database to version 38
+2026-12-09 18:52:07: Converting database to version 39
+2026-12-09 18:52:07: Converting database to version 40
+2026-12-09 18:52:07: Converting database to version 41
+2026-12-09 18:52:07: Converting database to version 42
+2026-12-09 18:52:07: Converting database to version 43
+2026-12-09 18:52:07: Converting database to version 44
+2026-12-09 18:52:07: Converting database to version 45
+2026-12-09 18:52:07: Converting database to version 46
+2026-12-09 18:52:07: Converting database to version 47
+2026-12-09 18:52:07: Converting database to version 48
+2026-12-09 18:52:07: Converting database to version 49
+2026-12-09 18:52:07: Converting database to version 50
+2026-12-09 18:52:07: Converting database to version 51
+2026-12-09 18:52:07: Converting database to version 52
+2026-12-09 18:52:07: Converting database to version 53
+2026-12-09 18:52:07: Converting database to version 54
+2026-12-09 18:52:07: New version: 54. Previously recorded version: 0
+2026-12-09 18:52:07: Initializing tables...
+2026-12-09 18:52:07: KeychainService: Driver unsupported:electron-safeStorage
+2026-12-09 18:52:07: KeychainService: Driver unsupported:node-keytar
+2026-12-09 18:52:07: KeychainService: checking if keychain supported
+2026-12-09 18:52:07: KeychainService: Failed to start in read-only mode -- no supported drivers found.
+2026-12-09 18:52:07: e2ee/utils: Master password is not set - trying to get it from the active master key...
+2026-12-09 18:52:07: handleSyncStartupOperation: Processing operation: 0
+2026-12-09 18:52:07: App: Client ID: 3f115883ac0b46f6b68e17830b4f0693
+2026-12-09 18:52:07: First start: detected locale as en_US
+2026-12-09 18:52:07: models/Setting: Skipping all default migrations...
+2026-12-09 18:52:07: e2ee/utils: Trying to load 0 master keys...
+2026-12-09 18:52:07: e2ee/utils: Loaded master keys: 0
+2026-12-09 18:52:07: ResourceFetcher: Auto-add resources: Mode: always
+2026-12-09 18:52:07: permanentlyDeleteOldData: Processing items older than 7776000000ms...
+2026-12-09 18:52:07: ResourceFetcher: Auto-added resources: 0
+2026-12-09 18:52:07: permanentlyDeleteOldData: Items to permanently delete: {"folderIds":[],"noteIds":[]}
+2026-12-09 18:52:07: Running migration: 20
+2026-12-09 18:52:07: DeleteAction: MigrationService: ; Item IDs: 1
+2026-12-09 18:52:07: checkDisabledSyncItemsNotification: No errors: Hiding notification
+2026-12-09 18:52:07: Running migration: 27
+2026-12-09 18:52:07: DeleteAction: MigrationService: ; Item IDs: 2
+2026-12-09 18:52:07: Running migration: 33
+2026-12-09 18:52:07: Performance: SearchEngine/syncTables: Start at 1.45s
+2026-12-09 18:52:07: SearchEngine: Updating FTS table...
+2026-12-09 18:52:07: Updating items_normalized from {"updated_time":0,"id":""}
+2026-12-09 18:52:07: SearchEngine: Updated FTS table in 1ms. Inserted: 0. Deleted: 0
+2026-12-09 18:52:07: Performance: SearchEngine/syncTables: End at 1.55s (took 103.5ms)
+2026-12-09 18:52:07: DeleteAction: MigrationService: ; Item IDs: 3
+2026-12-09 18:52:07: Running migration: 35
+2026-12-09 18:52:07: Performance: SearchEngine/syncTables: Start at 1.56s
+2026-12-09 18:52:07: SearchEngine: Updating FTS table...
+2026-12-09 18:52:07: Updating items_normalized from {"updated_time":0,"id":""}
+2026-12-09 18:52:07: SearchEngine: Updated FTS table in 1ms. Inserted: 0. Deleted: 0
+2026-12-09 18:52:07: Performance: SearchEngine/syncTables: End at 1.66s (took 103.7ms)
+2026-12-09 18:52:07: DeleteAction: MigrationService: ; Item IDs: 4
+2026-12-09 18:52:07: Running migration: 42
+2026-12-09 18:52:07: DeleteAction: MigrationService: ; Item IDs: 5
+2026-12-09 18:52:07: Performance: BaseApplication/start: End at 1.67s (took [ 1s ])
+2026-12-09 18:52:07: App: "syncInfoCache" was changed - setting up encryption related code
+2026-12-09 18:52:07: e2ee/utils: Trying to load 0 master keys...
+2026-12-09 18:52:07: e2ee/utils: Loaded master keys: 0
+2026-12-09 18:52:07: App: "syncInfoCache" was changed - setting up encryption related code
+2026-12-09 18:52:07: e2ee/utils: Trying to load 0 master keys...
+2026-12-09 18:52:07: e2ee/utils: Loaded master keys: 0
+2026-12-09 18:52:07: App: "syncInfoCache" was changed - setting up encryption related code
+2026-12-09 18:52:07: e2ee/utils: Trying to load 0 master keys...
+2026-12-09 18:52:07: e2ee/utils: Loaded master keys: 0
+2026-12-09 18:52:07: Performance: app/set up extra debug logging: Start at 1.67s
+2026-12-09 18:52:07: app.start: doing regular boot
+2026-12-09 18:52:07: Performance: app/set up extra debug logging: End at 1.67s (took 0.1ms)
+2026-12-09 18:52:07: Performance: app/set up registry: Start at 1.67s
+2026-12-09 18:52:07: Performance: app/set up registry: End at 1.67s (took 0ms)
+2026-12-09 18:52:07: Performance: app/set up auto updater: Start at 1.67s
+2026-12-09 18:52:07: App: Setting up auto-updater service...
+2026-12-09 18:52:07: Performance: app/set up auto updater: End at 1.67s (took 0.1ms)
+2026-12-09 18:52:07: Performance: app/set up AlarmService: Start at 1.67s
+2026-12-09 18:52:07: Performance: app/set up AlarmService: End at 1.67s (took 0ms)
+2026-12-09 18:52:07: Performance: app/set up custom protocol handler: Start at 1.67s
+2026-12-09 18:52:07: Performance: app/set up custom protocol handler: End at 1.67s (took 1.1ms)
+2026-12-09 18:52:07: Performance: app/initialize PluginManager, redux, CommandService, and KeymapService: Start at 1.67s
+2026-12-09 18:52:07: Performance: app/initialize PluginManager, redux, CommandService, and KeymapService: End at 1.68s (took 3.2ms)
+2026-12-09 18:52:07: Performance: app/initialize PerFolderSortOrderService: Start at 1.68s
+2026-12-09 18:52:07: Performance: app/initialize PerFolderSortOrderService: End at 1.68s (took 0.4ms)
+2026-12-09 18:52:07: Performance: app/dispatch initial settings: Start at 1.68s
+2026-12-09 18:52:07: OcrService: Starting background service...
+2026-12-09 18:52:07: Performance: app/dispatch initial settings: End at 1.72s (took 47.1ms)
+2026-12-09 18:52:07: Performance: app/update folders and tags: Start at 1.72s
+2026-12-09 18:52:07: App: "syncInfoCache" was changed - setting up encryption related code
+2026-12-09 18:52:07: e2ee/utils: Trying to load 0 master keys...
+2026-12-09 18:52:07: e2ee/utils: Loaded master keys: 0
+2026-12-09 18:52:07: App: "syncInfoCache" was changed - setting up encryption related code
+2026-12-09 18:52:07: e2ee/utils: Trying to load 0 master keys...
+2026-12-09 18:52:07: e2ee/utils: Loaded master keys: 0
+2026-12-09 18:52:07: App: "syncInfoCache" was changed - setting up encryption related code
+2026-12-09 18:52:07: e2ee/utils: Trying to load 0 master keys...
+2026-12-09 18:52:07: e2ee/utils: Loaded master keys: 0
+2026-12-09 18:52:07: OcrService: Found 0 resources to process...
+2026-12-09 18:52:07: Performance: app/update folders and tags: End at 1.73s (took 9.1ms)
+2026-12-09 18:52:07: Performance: app/set up custom CSS: Start at 1.73s
+2026-12-09 18:52:07: Performance: app/set up custom CSS: End at 1.73s (took 0.3ms)
+2026-12-09 18:52:07: Performance: app/send initial selection to redux: Start at 1.73s
+2026-12-09 18:52:07: Performance: app/send initial selection to redux: End at 1.73s (took 1.8ms)
+2026-12-09 18:52:07: Performance: app/initializeUserFetcher: Start at 1.73s
+2026-12-09 18:52:07: Performance: app/initializeUserFetcher: End at 1.74s (took 0.1ms)
+2026-12-09 18:52:07: Performance: app/updateTray: Start at 1.74s
+2026-12-09 18:52:07: Performance: app/updateTray: End at 1.74s (took 0.1ms)
+2026-12-09 18:52:07: Performance: app/set main window state: Start at 1.74s
+2026-12-09 18:52:07: Performance: app/set main window state: End at 1.74s (took 1.2ms)
+2026-12-09 18:52:07: Performance: app/complete pending Joplin Cloud auth: Start at 1.74s
+2026-12-09 18:52:07: Performance: app/complete pending Joplin Cloud auth: End at 1.74s (took 0.1ms)
+2026-12-09 18:52:07: Performance: app/start maintenance tasks: Start at 1.74s
+2026-12-09 18:52:07: Performance: ShareService/maintenance: Start at 1.74s
+2026-12-09 18:52:07: Performance: ShareService/maintenance: End at 1.74s (took 0ms)
+2026-12-09 18:52:07: Performance: app/start maintenance tasks: End at 1.74s (took 0.2ms)
+2026-12-09 18:52:07: Performance: app/set up ClipperServer: Start at 1.74s
+2026-12-09 18:52:07: Performance: app/set up ClipperServer: End at 1.74s (took 0.1ms)
+2026-12-09 18:52:07: Performance: app/set up external edit watchers: Start at 1.74s
+2026-12-09 18:52:07: Performance: app/set up external edit watchers: End at 1.74s (took 0.1ms)
+2026-12-09 18:52:07: Performance: app/listen for main process events: Start at 1.74s
+2026-12-09 18:52:07: Performance: app/listen for main process events: End at 1.74s (took 1.5ms)
+2026-12-09 18:52:07: Performance: app/initPluginService: Start at 1.74s
+2026-12-09 18:52:07: PluginService: Extracting plugin: io.github.jackgruber.backup
+2026-12-09 18:52:07: PluginService: Loading plugin from @@HOME@@/.config/joplin-desktop/cache/io.github.jackgruber.backup
+2026-12-09 18:52:07: PluginService: Loading full plugin: io.github.jackgruber.backup
+2026-12-09 18:52:07: PluginService: Using already extracted plugin: io.github.jackgruber.backup
+2026-12-09 18:52:07: PluginService: Loading plugin from @@HOME@@/.config/joplin-desktop/cache/io.github.jackgruber.backup
+2026-12-09 18:52:07: PluginService: Extracting plugin: io.github.personalizedrefrigerator.js-draw
+2026-12-09 18:52:07: PluginService: Loading plugin from @@HOME@@/.config/joplin-desktop/cache/io.github.personalizedrefrigerator.js-draw
+2026-12-09 18:52:07: PluginService: Loading full plugin: io.github.personalizedrefrigerator.js-draw
+2026-12-09 18:52:07: PluginService: Using already extracted plugin: io.github.personalizedrefrigerator.js-draw
+2026-12-09 18:52:07: PluginService: Loading plugin from @@HOME@@/.config/joplin-desktop/cache/io.github.personalizedrefrigerator.js-draw
+2026-12-09 18:52:07: Performance: app/initPluginService: End at 1.81s (took 73.6ms)
+2026-12-09 18:52:07: Performance: app/setupContextMenu: Start at 1.81s
+2026-12-09 18:52:07: Performance: app/setupContextMenu: End at 1.82s (took 10.4ms)
+2026-12-09 18:52:07: Performance: app/set up SpellCheckerService: Start at 1.82s
+2026-12-09 18:52:07: SpellCheckerServiceDriverNative: Set effective languages to ""
+2026-12-09 18:52:07: SpellCheckerServiceDriverNative: Set effective languages to "en-US"
+2026-12-09 18:52:07: SpellCheckerServiceDriverNative: Set effective languages to "en-US"
+2026-12-09 18:52:07: Performance: app/set up SpellCheckerService: End at 1.84s (took 14.8ms)
+2026-12-09 18:52:07: Performance: app/listen for resource events: Start at 1.84s
+2026-12-09 18:52:07: Performance: app/listen for resource events: End at 1.84s (took 0.1ms)
+2026-12-09 18:52:07: Performance: app/listen for note lock session events: Start at 1.84s
+2026-12-09 18:52:07: Performance: app/listen for note lock session events: End at 1.84s (took 0.1ms)
+2026-12-09 18:52:07: Performance: app/setupOcrService: Start at 1.84s
+2026-12-09 18:52:07: Performance: app/setupOcrService: End at 1.84s (took 0.1ms)
+2026-12-09 18:52:07: Performance: app/start: End at 1.84s (took [[ 1.17s ]])
+2026-12-09 18:52:07: Performance: main: End at 1.99s (took [[ 1.35s ]])
+2026-12-09 18:52:08: joplin.plugins: Starting plugin: io.github.jackgruber.backup
+2026-12-09 18:52:08: joplin.plugins: Starting plugin: io.github.personalizedrefrigerator.js-draw
+2026-12-09 18:52:08: useFormNote: Sync has finished and note has never been changed - reloading it
+2026-12-09 18:52:08: OcrService: 0 resources have been processed.
+2026-12-09 18:52:08: useFormNote: [warn] Trying to reload note that has been deleted: <null>
+2026-12-09 18:52:08: OcrService: Found 1 resources to process...
+2026-12-09 18:52:08: joplin.plugins: Finished running onStart handler: io.github.personalizedrefrigerator.js-draw (Took 137ms)
+2026-12-09 18:52:08: OcrService: Processing resource 1 / 1: 9ab3d1b621b947768c990f090bab5d11 (type image/png)...
+2026-12-09 18:52:08: useFormNote: Sync has finished and note has never been changed - reloading it
+2026-12-09 18:52:08: OcrService: Processing resource 2 / 1: 7c8e62dab8234330858925154b68b23c (type image/png)...
+2026-12-09 18:52:08: joplin.plugins: Finished running onStart handler: io.github.jackgruber.backup (Took 400ms)
+2026-12-09 18:52:08: OcrService: Processing resource 3 / 1: 6130c5186b4b41249ad52b02fe751844 (type image/png)...
+2026-12-09 18:52:08: Performance: DecryptionWorker/start: Start at 2.7s
+2026-12-09 18:52:08: DecryptionWorker: cannot start because no master key is currently loaded.
+2026-12-09 18:52:08: Performance: DecryptionWorker/start: End at 2.7s (took 0.5ms)
+2026-12-09 18:52:08: Preparing scheduled sync
+2026-12-09 18:52:08: Sync cancelled - no sync target is selected.
+2026-12-09 18:52:08: Updating all notifications...
+2026-12-09 18:52:08: Garbage collecting alarms...
+2026-12-09 18:52:08: RevisionService: runInBackground: Starting background service with revision collection interval 600000
+2026-12-09 18:52:08: EditorPluginHandler: emitActivationCheck: responses: {"activatedEditors":[],"effectiveNoteId":"8b05230b114840b5a4e3dd1efd7e74b0","windowId":"default"}
+2026-12-09 18:52:09: Performance: DecryptionWorker/start: Start at 3.74s
+2026-12-09 18:52:09: DecryptionWorker: cannot start because no master key is currently loaded.
+2026-12-09 18:52:09: Performance: DecryptionWorker/start: End at 3.74s (took 0.2ms)
+2026-12-09 18:52:10: OcrDriverTesseract: Created worker: 1
+2026-12-09 18:52:10: OcrDriverTesseract: Created worker: 2
+2026-12-09 18:52:10: OcrDriverTesseract: Created worker: 3
+2026-12-09 18:52:10: ResourceService::indexNoteResources: Start
+2026-12-09 18:52:10: Performance: ResourceService/indexNoteResources: Start at 4.73s
+2026-12-09 18:52:10: OcrService: 3 resources have been processed.
+2026-12-09 18:52:10: Performance: ResourceService/indexNoteResources: End at 4.87s (took 137ms)
+2026-12-09 18:52:10: ResourceService::indexNoteResources: Completed
+2026-12-09 18:52:12: RevisionService: maintenance: Starting...
+2026-12-09 18:52:12: RevisionService: maintenance: Service is enabled
+2026-12-09 18:52:12: RevisionService: collectRevisions: Created revisions for 0 notes
+2026-12-09 18:52:12: RevisionService: maintenance: Done in 118ms
+2026-12-09 18:52:17: Performance: SearchEngine/syncTables: Start at 11.44s
+2026-12-09 18:52:17: SearchEngine: Updating FTS table...
+2026-12-09 18:52:17: Updating items_normalized from {"updated_time":0,"id":""}
+2026-12-09 18:52:17: SearchEngine: Updated FTS table in 35ms. Inserted: 8. Deleted: 0
+2026-12-09 18:52:17: Performance: SearchEngine/syncTables: End at 11.58s (took 135.1ms)
+2026-12-09 18:52:21: EditorPluginHandler: emitActivationCheck: responses: {"activatedEditors":[],"effectiveNoteId":null,"windowId":"default"}
+2026-12-09 18:52:25: Fetching geolocation...
+2026-12-09 18:52:26: EditorPluginHandler: emitActivationCheck: responses: {"activatedEditors":[],"effectiveNoteId":"03bad2f9c9f942a7bcf95a3183bf8c43","windowId":"default"}
+2026-12-09 18:52:26: Got lat/long
+2026-12-09 18:52:26: Updating lat/long of note 03bad2f9c9f942a7bcf95a3183bf8c43
+2026-12-09 18:52:26: useFormNote: Sync has finished and note has never been changed - reloading it
+2026-12-09 18:52:31: Performance: SearchEngine/syncTables: Start at 25.37s
+2026-12-09 18:52:31: SearchEngine: Updating FTS table...
+2026-12-09 18:52:31: Updating items_normalized from {"updated_time":1796853130581,"id":"6130c5186b4b41249ad52b02fe751844"}
+2026-12-09 18:52:31: SearchEngine: Updated FTS table in 19ms. Inserted: 1. Deleted: 0
+2026-12-09 18:52:31: Performance: SearchEngine/syncTables: End at 25.49s (took 118.8ms)
+2026-12-09 18:52:37: ResourceService::indexNoteResources: Start
+2026-12-09 18:52:37: Performance: ResourceService/indexNoteResources: Start at 31.74s
+2026-12-09 18:52:37: Performance: ResourceService/indexNoteResources: End at 31.86s (took 118.5ms)
+2026-12-09 18:52:37: ResourceService::indexNoteResources: Completed
+2026-12-09 18:52:37: Performance: ResourceService/deleteOrphanResources: Start at 31.86s
+2026-12-09 18:52:37: ResourceService::deleteOrphanResources: []
+2026-12-09 18:52:37: Performance: ResourceService/deleteOrphanResources: End at 31.86s (took 0.3ms)
+2026-12-09 18:52:42: Performance: SearchEngine/syncTables: Start at 36.81s
+2026-12-09 18:52:42: SearchEngine: Updating FTS table...
+2026-12-09 18:52:42: Updating items_normalized from {"updated_time":1796853130581,"id":"6130c5186b4b41249ad52b02fe751844"}
+2026-12-09 18:52:42: SearchEngine: Updated FTS table in 21ms. Inserted: 1. Deleted: 0
+2026-12-09 18:52:42: Performance: SearchEngine/syncTables: End at 36.94s (took 122.2ms)
+2026-12-09 18:52:53: Performance: SearchEngine/syncTables: Start at 48.02s
+2026-12-09 18:52:53: SearchEngine: Updating FTS table...
+2026-12-09 18:52:54: Updating items_normalized from {"updated_time":1796853130581,"id":"6130c5186b4b41249ad52b02fe751844"}
+2026-12-09 18:52:54: SearchEngine: Updated FTS table in 12ms. Inserted: 1. Deleted: 0
+2026-12-09 18:52:54: Performance: SearchEngine/syncTables: End at 48.13s (took 113.5ms)
+2026-12-09 18:53:04: Performance: SearchEngine/syncTables: Start at 58.96s
+2026-12-09 18:53:04: SearchEngine: Updating FTS table...
+2026-12-09 18:53:05: Updating items_normalized from {"updated_time":1796853130581,"id":"6130c5186b4b41249ad52b02fe751844"}
+2026-12-09 18:53:05: SearchEngine: Updated FTS table in 34ms. Inserted: 1. Deleted: 0
+2026-12-09 18:53:05: Performance: SearchEngine/syncTables: End at 59.09s (took 134.2ms)
+2026-12-09 18:53:17: Performance: SearchEngine/syncTables: Start at 71.4s
+2026-12-09 18:53:17: SearchEngine: Updating FTS table...
+2026-12-09 18:53:17: Updating items_normalized from {"updated_time":1796853130581,"id":"6130c5186b4b41249ad52b02fe751844"}
+2026-12-09 18:53:17: SearchEngine: Updated FTS table in 21ms. Inserted: 1. Deleted: 0
+2026-12-09 18:53:17: Performance: SearchEngine/syncTables: End at 71.52s (took 122.5ms)
+2026-12-09 18:53:27: Preparing scheduled sync
+2026-12-09 18:53:27: Sync cancelled - no sync target is selected.
+2026-12-09 18:54:18: RepositoryApi: findWorkingMirror: Using: https://raw.githubusercontent.com/joplin/plugins/master
+2026-12-09 18:54:18: RepositoryApi: findWorkingMirror: Using: https://raw.githubusercontent.com/joplin/plugins/master
+2026-12-09 18:54:41: Saving updated OneDrive auth.
+2026-12-09 18:55:22: Saving updated OneDrive auth.
+2026-12-09 18:55:23: Saving updated OneDrive auth.
+2026-12-09 18:55:23: Preparing scheduled sync
+2026-12-09 18:55:26: Starting scheduled sync
+2026-12-09 18:55:26: Synchronizer: Sync: starting: Starting synchronisation to target 3... supportsAccurateTimestamp = false; supportsMultiPut = false} [1796853326304]
+2026-12-09 18:55:26: Synchronizer: Indexing resources...
+2026-12-09 18:55:26: ResourceService::indexNoteResources: Start
+2026-12-09 18:55:26: Performance: ResourceService/indexNoteResources: Start at 200.33s
+2026-12-09 18:55:26: Performance: ResourceService/indexNoteResources: End at 200.45s (took 114.9ms)
+2026-12-09 18:55:26: ResourceService::indexNoteResources: Completed
+2026-12-09 18:55:26: Performance: ShareService/maintenance: Start at 200.45s
+2026-12-09 18:55:26: Performance: ShareService/maintenance: End at 200.45s (took 0.1ms)
+2026-12-09 18:55:28: Synchronizer: Sync target remote info: {"version":0,"e2ee":{"value":false,"updatedTime":0},"activeMasterKeyId":{"value":"","updatedTime":0},"masterKeys":[],"noteLockKey":null,"ppk":{"value":null,"updatedTime":0},"appMinVersion":"0.0.0","revisionServiceEnabled":{"value":true,"updatedTime":0},"revisionServiceTtlDays":{"value":90,"updatedTime":0}}
+2026-12-09 18:55:28: Synchronizer: Sync target is new - setting it up...
+2026-12-09 18:55:29: MigrationHandler: Sync target version is 0 or 1 - creating "locks" and "temp" directory: {"version":0}
+2026-12-09 18:55:32: RepositoryApi: findWorkingMirror: Using: https://raw.githubusercontent.com/joplin/plugins/master
+2026-12-09 18:55:32: RepositoryApi: findWorkingMirror: Using: https://raw.githubusercontent.com/joplin/plugins/master
+2026-12-09 18:55:33: MigrationHandler: Acquiring exclusive lock
+2026-12-09 18:55:33: MigrationHandler: Acquired exclusive lock: {"clientId":"","clientType":1,"type":0,"id":"NULL_LOCK","updatedTime":1796853333219}
+2026-12-09 18:55:33: MigrationHandler: Migrating from version 0 to version 1
+2026-12-09 18:55:36: EditorPluginHandler: emitActivationCheck: responses: {"activatedEditors":[],"effectiveNoteId":"03bad2f9c9f942a7bcf95a3183bf8c43","windowId":"default"}
+2026-12-09 18:55:36: useFormNote: Sync has finished and note has never been changed - reloading it
+2026-12-09 18:55:36: Performance: SearchEngine/syncTables: Start at 210.45s
+2026-12-09 18:55:36: SearchEngine: Updating FTS table...
+2026-12-09 18:55:36: Updating items_normalized from {"updated_time":1796853130581,"id":"6130c5186b4b41249ad52b02fe751844"}
+2026-12-09 18:55:36: SearchEngine: Updated FTS table in 1ms. Inserted: 0. Deleted: 0
+2026-12-09 18:55:36: Performance: SearchEngine/syncTables: End at 210.55s (took 101.1ms)
+2026-12-09 18:55:40: MigrationHandler: Done migrating from version 0 to version 1
+2026-12-09 18:55:40: MigrationHandler: Migrating from version 1 to version 2
+2026-12-09 18:55:44: MigrationHandler: Done migrating from version 1 to version 2
+2026-12-09 18:55:44: MigrationHandler: Migrating from version 2 to version 3
+2026-12-09 18:55:46: MigrationHandler: Done migrating from version 2 to version 3
+2026-12-09 18:55:46: MigrationHandler: Releasing exclusive lock
+2026-12-09 18:55:47: Synchronizer: Sync target is already setup - checking it...
+2026-12-09 18:55:47: Synchronizer: Sync target local info: {"version":3,"e2ee":{"value":false,"updatedTime":0},"activeMasterKeyId":{"value":"","updatedTime":0},"masterKeys":[],"noteLockKey":null,"ppk":{"value":null,"updatedTime":0},"appMinVersion":"3.7.0","revisionServiceEnabled":{"value":true,"updatedTime":0},"revisionServiceTtlDays":{"value":90,"updatedTime":0}}
+2026-12-09 18:55:47: Synchronizer: Sync: createRemote: remote does not exist, and local is new and has never been synced: Note: (Local 03bad2f9c9f942a7bcf95a3183bf8c43)
+2026-12-09 18:55:48: Synchronizer: Sync: createRemote: remote does not exist, and local is new and has never been synced: Note: (Local 8b05230b114840b5a4e3dd1efd7e74b0)
+2026-12-09 18:55:48: Synchronizer: Sync: createRemote: remote does not exist, and local is new and has never been synced: Note: (Local f14083193c0343df814b5dc21fd38258)
+2026-12-09 18:55:49: Synchronizer: Sync: createRemote: remote does not exist, and local is new and has never been synced: Note: (Local 9d7cdaf8c53c4ffa913b932660f45419)
+2026-12-09 18:55:50: Synchronizer: Sync: createRemote: remote does not exist, and local is new and has never been synced: Note: (Local 8d36988ac16744fd9d0345b258dfbebe)
+2026-12-09 18:55:50: Synchronizer: Sync: createRemote: remote does not exist, and local is new and has never been synced: Note: (Local 3dbb2ecb278a418da4064e84de6192f9)
+2026-12-09 18:55:51: Synchronizer: Sync: createRemote: remote does not exist, and local is new and has never been synced: Folder: (Local d409ce1312da4599b09aeae30dfe67ca)
+2026-12-09 18:55:52: Synchronizer: Sync: createRemote: remote does not exist, and local is new and has never been synced: Folder: (Local f2b87f90062c43b89e105df098a5a6ba)
+2026-12-09 18:55:52: Synchronizer: Sync: createRemote: remote does not exist, and local is new and has never been synced: Resource: (Local 6130c5186b4b41249ad52b02fe751844)
+2026-12-09 18:55:54: Synchronizer: Sync: createRemote: remote does not exist, and local is new and has never been synced: Resource: (Local 7c8e62dab8234330858925154b68b23c)
+2026-12-09 18:55:56: Synchronizer: Sync: createRemote: remote does not exist, and local is new and has never been synced: Resource: (Local 9ab3d1b621b947768c990f090bab5d11)
+2026-12-09 18:55:58: Synchronizer: BasicDelta: Report: {"timestamp":0,"older":0,"newer":9,"equal":0}
+2026-12-09 18:55:58: Synchronizer: Sync: fetchingTotal: Fetching delta items from sync target
+2026-12-09 18:55:58: Synchronizer: Sync: fetchingProcessed: Processing fetched item
+2026-12-09 18:55:59: Synchronizer: Sync: fetchingProcessed: Processing fetched item
+2026-12-09 18:56:00: Synchronizer: Sync: fetchingProcessed: Processing fetched item
+2026-12-09 18:56:00: Synchronizer: Sync: fetchingProcessed: Processing fetched item
+2026-12-09 18:56:01: Synchronizer: Sync: fetchingProcessed: Processing fetched item
+2026-12-09 18:56:02: Synchronizer: Sync: fetchingProcessed: Processing fetched item
+2026-12-09 18:56:03: Synchronizer: Sync: fetchingProcessed: Processing fetched item
+2026-12-09 18:56:03: Synchronizer: Sync: fetchingProcessed: Processing fetched item
+2026-12-09 18:56:05: Synchronizer: Sync: fetchingProcessed: Processing fetched item
+2026-12-09 18:56:05: Synchronizer: Sync: fetchingProcessed: Processing fetched item
+2026-12-09 18:56:06: Synchronizer: Sync: fetchingProcessed: Processing fetched item
+2026-12-09 18:56:07: Synchronizer: Sync: finished: Synchronisation finished [1796853326304]
+2026-12-09 18:56:07: Synchronizer: Operations completed:
+2026-12-09 18:56:07: Synchronizer: createRemote: 11
+2026-12-09 18:56:07: Synchronizer: fetchingTotal: 11
+2026-12-09 18:56:07: Synchronizer: fetchingProcessed: 11
+2026-12-09 18:56:07: Synchronizer: Total folders: 2
+2026-12-09 18:56:07: Synchronizer: Total notes: 6
+2026-12-09 18:56:07: Synchronizer: Total resources: 3
+2026-12-09 18:56:07: checkDisabledSyncItemsNotification: No errors: Hiding notification
+2026-12-09 18:56:08: Performance: DecryptionWorker/start: Start at 242.19s
+2026-12-09 18:56:08: DecryptionWorker: cannot start because no master key is currently loaded.
+2026-12-09 18:56:08: Performance: DecryptionWorker/start: End at 242.19s (took 0.3ms)
+2026-12-09 18:57:08: OcrService: Found 0 resources to process...
+2026-12-09 18:57:08: OcrService: 0 resources have been processed.
+2026-12-09 19:01:07: Running background sync on timer...
+2026-12-09 19:01:07: Preparing scheduled sync
+2026-12-09 19:01:07: Starting scheduled sync
+2026-12-09 19:01:07: Synchronizer: Sync: starting: Starting synchronisation to target 3... supportsAccurateTimestamp = false; supportsMultiPut = false} [1796853667269]
+2026-12-09 19:01:07: Synchronizer: Indexing resources...
+2026-12-09 19:01:07: ResourceService::indexNoteResources: Start
+2026-12-09 19:01:07: Performance: ResourceService/indexNoteResources: Start at 541.3s
+2026-12-09 19:01:07: Performance: ResourceService/indexNoteResources: End at 541.4s (took 102ms)
+2026-12-09 19:01:07: ResourceService::indexNoteResources: Completed
+2026-12-09 19:01:07: Performance: ShareService/maintenance: Start at 541.4s
+2026-12-09 19:01:07: Performance: ShareService/maintenance: End at 541.4s (took 0.1ms)
+2026-12-09 19:01:08: Synchronizer: Sync target remote info: {"version":3,"e2ee":{"value":false,"updatedTime":0},"activeMasterKeyId":{"value":"","updatedTime":0},"masterKeys":[],"noteLockKey":null,"ppk":{"value":null,"updatedTime":0},"appMinVersion":"3.7.0","revisionServiceEnabled":{"value":true,"updatedTime":0},"revisionServiceTtlDays":{"value":90,"updatedTime":0}}
+2026-12-09 19:01:08: Synchronizer: Sync target is already setup - checking it...
+2026-12-09 19:01:08: Synchronizer: Sync target local info: {"version":3,"e2ee":{"value":false,"updatedTime":0},"activeMasterKeyId":{"value":"","updatedTime":0},"masterKeys":[],"noteLockKey":null,"ppk":{"value":null,"updatedTime":0},"appMinVersion":"3.7.0","revisionServiceEnabled":{"value":true,"updatedTime":0},"revisionServiceTtlDays":{"value":90,"updatedTime":0}}
+2026-12-09 19:01:08: Synchronizer: TaskQueue.stop: syncDownload: waiting for tasks to complete: 0
+2026-12-09 19:01:08: Synchronizer: TaskQueue.stop: syncDownload: Done, waited for 0
+2026-12-09 19:01:09: Synchronizer: BasicDelta: Report: {"timestamp":1796853357000,"older":10,"newer":0,"equal":1}
+2026-12-09 19:01:09: Synchronizer: Sync: fetchingTotal: Fetching delta items from sync target
+2026-12-09 19:01:09: Synchronizer: Sync: finished: Synchronisation finished [1796853667269]
+2026-12-09 19:01:09: Synchronizer: Operations completed:
+2026-12-09 19:01:09: Synchronizer: fetchingTotal: -
+2026-12-09 19:01:09: Synchronizer: Total folders: 2
+2026-12-09 19:01:09: Synchronizer: Total notes: 6
+2026-12-09 19:01:09: Synchronizer: Total resources: 3
+2026-12-09 19:01:09: checkDisabledSyncItemsNotification: No errors: Hiding notification
+2026-12-09 19:01:10: Performance: DecryptionWorker/start: Start at 544.94s
+2026-12-09 19:01:10: DecryptionWorker: cannot start because no master key is currently loaded.
+2026-12-09 19:01:10: Performance: DecryptionWorker/start: End at 544.94s (took 0.4ms)
+2026-12-09 19:01:16: MainScreen: [appClose] Received appClose event - hasNotesBeingSaved: <false>

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://joplinapp.org/schema/settings.json",
+  "altInstanceId": "",
+  "sync.target": 3,
+  "locale": "en_US",
+  "theme": 2,
+  "markdown.plugin.softbreaks": false,
+  "markdown.plugin.typographer": false,
+  "ui.layout": {
+    "key": "root",
+    "children": [
+      {
+        "key": "sideBar",
+        "width": 250,
+        "visible": true
+      },
+      {
+        "key": "noteList",
+        "width": 250,
+        "visible": true
+      },
+      {
+        "key": "editor",
+        "flexible": true,
+        "visible": true
+      },
+      {
+        "key": "chatPanel",
+        "width": 340,
+        "visible": false
+      }
+    ],
+    "visible": true
+  },
+  "noteVisiblePanes": [
+    "editor"
+  ],
+  "spellChecker.languages": [
+    "en-US"
+  ]
+}

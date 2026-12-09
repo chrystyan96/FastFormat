@@ -1,1 +1,3 @@
 # Pacotes npm globais; nomes sem versões.
+corepack
+joplin

@@ -13,7 +13,7 @@ CONTENT_PATTERNS = [
     re.compile(rb"github_pat_[A-Za-z0-9_]{30,}"),
     re.compile(rb"AKIA[0-9A-Z]{16}"),
     re.compile(rb"(?i)(?:sk-(?:proj-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|xox[baprs]-[A-Za-z0-9-]{20,}|glpat-[A-Za-z0-9_-]{20,})"),
-    re.compile(rb'''(?i)["']?(?:api[_-]?key|client[_-]?secret|access[_-]?token|refresh[_-]?token|password|passwd|private[_-]?key|secret)["']?\s*[:=]\s*["']?([A-Za-z0-9_+/=.\-]{16,})'''),
+    re.compile(rb'''(?i)["']?(?:api[.]token|api[_-]?key|client[_-]?secret|access[_-]?token|refresh[_-]?token|password|passwd|private[_-]?key|secret)["']?\s*[:=]\s*["']?([A-Za-z0-9_+/=.\-]{16,})'''),
     re.compile(rb"(?i)https?://[^\s/@:]+:[^\s/@]+@"),
     re.compile(rb"eyJ[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{8,}"),
 ]
